@@ -3,7 +3,8 @@ using Markdig;
 using Markdig.Renderers;
 using Markdig.Renderers.Html;
 using Markdig.Syntax;
-using PrismizorHighlighter = Toolbelt.Blazor.Prismizor.PrismizorHighlighter;
+using Toolbelt.Blazor.Prismizor;
+using CodeBlock = Markdig.Syntax.CodeBlock;
 
 namespace BlazingStory.Docs.MarkdownRendering;
 
@@ -11,7 +12,8 @@ namespace BlazingStory.Docs.MarkdownRendering;
 /// Renders the <c>title="..."</c> argument of a fenced code block as a title bar above the code,
 /// the same way Docusaurus does.
 /// </summary>
-public sealed class CodeBlockTitleExtension : IMarkdownExtension
+/// <param name="languageRegistry">The registry that finds the grammar for the language name of a code fence.</param>
+public sealed class CodeBlockTitleExtension(IPrismizorLanguageRegistry languageRegistry) : IMarkdownExtension
 {
     public void Setup(MarkdownPipelineBuilder pipeline)
     {
@@ -23,20 +25,20 @@ public sealed class CodeBlockTitleExtension : IMarkdownExtension
         if (htmlRenderer.ObjectRenderers.FindExact<TitledCodeBlockRenderer>() is not null) return;
 
         htmlRenderer.ObjectRenderers.TryRemove<CodeBlockRenderer>();
-        htmlRenderer.ObjectRenderers.Add(new TitledCodeBlockRenderer());
+        htmlRenderer.ObjectRenderers.Add(new TitledCodeBlockRenderer(languageRegistry));
     }
 }
 
 public static class CodeBlockTitleExtensionMethods
 {
-    public static MarkdownPipelineBuilder UseCodeBlockTitles(this MarkdownPipelineBuilder pipeline)
+    public static MarkdownPipelineBuilder UseCodeBlockTitles(this MarkdownPipelineBuilder pipeline, IPrismizorLanguageRegistry languageRegistry)
     {
-        pipeline.Extensions.AddIfNotAlready<CodeBlockTitleExtension>();
+        pipeline.Extensions.AddIfNotAlready(new CodeBlockTitleExtension(languageRegistry));
         return pipeline;
     }
 }
 
-internal sealed partial class TitledCodeBlockRenderer : CodeBlockRenderer
+internal sealed partial class TitledCodeBlockRenderer(IPrismizorLanguageRegistry languageRegistry) : CodeBlockRenderer
 {
     [GeneratedRegex("title\\s*=\\s*\"(?<title>[^\"]*)\"")]
     private static partial Regex TitleArgument();
@@ -55,20 +57,24 @@ internal sealed partial class TitledCodeBlockRenderer : CodeBlockRenderer
             renderer.Write("</div>");
         }
 
-        WriteHighlightedCode(renderer, obj);
+        this.WriteHighlightedCode(renderer, obj);
         renderer.WriteLine("</div>");
     }
 
     // Highlighting here, not in the browser, is what puts the colors into the prerendered HTML.
-    private static void WriteHighlightedCode(HtmlRenderer renderer, CodeBlock codeBlock)
+    private void WriteHighlightedCode(HtmlRenderer renderer, CodeBlock codeBlock)
     {
-        var grammar = CodeLanguages.Resolve((codeBlock as FencedCodeBlock)?.Info);
+        var grammar = this.ResolveGrammar((codeBlock as FencedCodeBlock)?.Info);
         var languageClass = "language-" + grammar.Id;
 
         renderer.Write("<pre class=\"").Write(languageClass).Write("\"><code class=\"").Write(languageClass).Write("\">");
-        renderer.Write(PrismizorHighlighter.Highlight(codeBlock.Lines.ToString(), grammar));
+        renderer.Write(PrismizorHighlighter.Highlight(codeBlock.Lines.ToString(), grammar, languageRegistry));
         renderer.WriteLine("</code></pre>");
     }
+
+    // A fence with no language or an unknown one is rendered as plain text.
+    private Grammar ResolveGrammar(string? language)
+        => language is { Length: > 0 } && languageRegistry.TryGet(language, out var grammar) ? grammar : PrismizorLanguages.Plain;
 
     private static string? GetTitle(CodeBlock codeBlock)
     {

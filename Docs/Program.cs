@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using BlazingStory.Docs;
 using BlazingStory.Docs.Services;
 using Toolbelt.Blazor.Extensions.DependencyInjection;
+using Toolbelt.Blazor.Prismizor;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
@@ -25,4 +26,19 @@ static void ConfigureServices(IServiceCollection services, string baseAddress)
     services.AddScoped<SearchIndexService>();
     services.AddScoped<ThemeService>();
     services.AddHotKeys2();
+
+    // The language names that the code fences of the documents use. Only the grammars listed here survive trimming.
+    services.AddPrismizorLanguageRegistry(registry =>
+    {
+        registry.Register(PrismizorLanguages.CSharp, "cs");
+        registry.Register(PrismizorLanguages.Cshtml, "razor");
+        registry.Register(PrismizorLanguages.Markup, "html", "xml");
+        registry.Register(PrismizorLanguages.Css);
+        registry.Register(PrismizorLanguages.JavaScript, "js");
+        registry.Register(PrismizorLanguages.Typescript, "ts");
+        registry.Register(PrismizorLanguages.Json);
+        registry.Register(PrismizorLanguages.Bash, "sh", "shell");
+        registry.Register(PrismizorLanguages.Nginx);
+        registry.Register(PrismizorLanguages.Markdown, "md");
+    });
 }

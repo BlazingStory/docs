@@ -6,6 +6,7 @@ using Markdig.Extensions.EmphasisExtras;
 using Markdig.Renderers;
 using Markdig.Syntax;
 using Microsoft.AspNetCore.Components;
+using Toolbelt.Blazor.Prismizor;
 
 namespace BlazingStory.Docs.Services;
 
@@ -14,9 +15,9 @@ namespace BlazingStory.Docs.Services;
 /// support plus the two Docusaurus conventions the content relies on: GitHub alerts and code
 /// fence titles.
 /// </summary>
-public sealed class MarkdownService(HttpClient httpClient)
+public sealed class MarkdownService(HttpClient httpClient, IPrismizorLanguageRegistry languageRegistry)
 {
-    private static readonly MarkdownPipeline _Pipeline = new MarkdownPipelineBuilder()
+    private readonly MarkdownPipeline _pipeline = new MarkdownPipelineBuilder()
         .UsePipeTables()
         .UseTaskLists()
         .UseEmphasisExtras(EmphasisExtraOptions.Strikethrough)
@@ -24,7 +25,7 @@ public sealed class MarkdownService(HttpClient httpClient)
         .UseFootnotes()
         .UseAutoIdentifiers(AutoIdentifierOptions.GitHub)
         .UseAlertBlocks()
-        .UseCodeBlockTitles()
+        .UseCodeBlockTitles(languageRegistry)
         .Build();
 
     private readonly Dictionary<string, DocContent> _cache = [];
@@ -38,14 +39,14 @@ public sealed class MarkdownService(HttpClient httpClient)
         if (!response.IsSuccessStatusCode) return null;
 
         var markdown = StripFrontMatter(await response.Content.ReadAsStringAsync());
-        var document = Markdig.Markdown.Parse(markdown, _Pipeline);
+        var document = Markdig.Markdown.Parse(markdown, this._pipeline);
 
         DocumentPostProcessor.RewriteLinks(document, version, defaultVersion, slug);
 
         var content = new DocContent
         {
             Title = DocumentPostProcessor.GetTitle(document, slug),
-            Html = new MarkupString(Render(document)),
+            Html = new MarkupString(this.Render(document)),
             TableOfContents = DocumentPostProcessor.BuildTableOfContents(document),
         };
 
@@ -53,11 +54,11 @@ public sealed class MarkdownService(HttpClient httpClient)
         return content;
     }
 
-    private static string Render(MarkdownDocument document)
+    private string Render(MarkdownDocument document)
     {
         using var writer = new StringWriter();
         var renderer = new HtmlRenderer(writer);
-        _Pipeline.Setup(renderer);
+        this._pipeline.Setup(renderer);
         renderer.Render(document);
         writer.Flush();
         return writer.ToString();
