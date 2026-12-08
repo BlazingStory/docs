@@ -1,6 +1,6 @@
 # Agent Skills
 
-Blazing Story publishes **agent skills** that help AI coding assistants generate idiomatic Blazing Story code on your behalf — for example, scaffolding a `.stories.razor` file or wiring up a custom addon.
+Blazing Story publishes **agent skills** that help AI coding assistants write Blazing Story code for you, such as a `.stories.razor` file or a custom addon.
 
 > [!IMPORTANT]
 > The skills are maintained in a dedicated repository. **For the current list of skills and the most up-to-date instructions, refer to the source of truth:**
@@ -32,11 +32,11 @@ See the [agent-skills repository](https://github.com/BlazingStory/agent-skills) 
 
 ## Usage
 
-Once installed, your AI assistant invokes the matching skill automatically when it recognizes a relevant request, such as:
+Once the skills are installed, your AI assistant uses the matching skill automatically when you ask for something like the following.
 
 - *"Create a story for the Button component"* → triggers `blazing-story-story`
 - *"Add a dark mode toggle addon"* → triggers `blazing-story-addon`
 
 ## See Also
 
-- [MCP Server Feature](./mcp-server-feature) — exposes story and component metadata to AI agents at runtime, complementing the static knowledge provided by the agent skills.
+- [MCP Server Feature](./mcp-server-feature). It gives AI agents the information about the stories and components of your app while the app is running. It works together with the agent skills, which give the general knowledge of Blazing Story.

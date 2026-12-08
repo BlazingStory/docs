@@ -2,9 +2,9 @@
 
 ## Summary
 
-Blazing Story provides an **MCP server** feature that allows Blazing Story to expose information about its components, stories, and documentation pages to AI agents, enabling highly accurate code generation and documentation lookup.
+Blazing Story provides an **MCP server** feature. It gives AI agents the information about the components, stories, and documentation pages of your Blazing Story app, so that the agents can generate accurate code and find the right documentation.
 
-To catch up on the power of the Blazing Story's MCP server feature, you can watch the following introduction video.
+To see what the MCP server feature can do, watch the following introduction video.
 
 <video controls width="100%">
   <source src="https://github.com/user-attachments/assets/1e4ced81-8d06-4714-ad89-4b0987d958c9" type="video/mp4" />
@@ -15,27 +15,27 @@ Currently, the MCP server feature is available only in the Blazing Story app run
 
 ## Available Tools
 
-Once an AI agent is connected to the Blazing Story MCP server, the following tools become available to it. They fall into two groups: tools for exploring **components and their stories**, and tools for accessing **custom documentation pages**.
+Once an AI agent is connected to the Blazing Story MCP server, the agent can use the following tools. They fall into two groups, the tools for **components and their stories**, and the tools for **custom documentation pages**.
 
 ### Component and Story Tools
 
-These tools let an AI agent discover exactly which components your catalog offers and how to use them correctly — so it can generate code that matches your real component APIs instead of guessing.
+These tools let an AI agent find out which components your catalog offers and how to use them. So the agent can generate code that matches the real APIs of your components, instead of guessing.
 
 | Tool | What it does |
 | --- | --- |
 | `getComponents` | Lists every component in the catalog with its name, type, and a short summary. *Gives the agent a map of what is available before it writes any code.* |
-| `getComponentParameters` | Returns all parameters of a given component — their names, types, summaries, and allowed option values (such as enum choices). *Prevents the agent from inventing non-existent parameters or passing invalid values.* |
+| `getComponentParameters` | Returns all parameters of a given component, with their names, types, summaries, and allowed values (such as enum choices). *Prevents the agent from inventing non-existent parameters or passing invalid values.* |
 | `getComponentStories` | Returns all stories defined for a given component, each with a ready-to-use code snippet. *Lets the agent follow your established usage patterns by learning from working examples.* |
 
 ### Custom Documentation Page Tools
 
-These tools expose your hand-written custom pages and Markdown pages — getting-started guides, setup instructions, design notes, and the like — so the agent can consult your project's own documentation instead of relying on general knowledge.
+These tools give the agent your hand-written custom pages and Markdown pages, such as getting-started guides, setup instructions, and design notes. So the agent can read the documentation of your own project, instead of relying on general knowledge.
 
 | Tool | What it does |
 | --- | --- |
 | `getCustomPages` | Lists all custom pages and Markdown pages by title. |
 | `getCustomPageContent` | Returns the full rendered content of a page identified by its title. |
-| `searchCustomPages` | **Performs a full-text search across all pages and returns the most relevant ones ranked by BM25 Okapi relevance scoring**, each accompanied by a contextual snippet around the matched terms. *The agent can find the right guidance by keyword — without knowing the exact page title — which makes even large documentation sets genuinely discoverable.* |
+| `searchCustomPages` | **Performs a full-text search across all pages and returns the most relevant ones ranked by BM25 Okapi relevance scoring**, each accompanied by a contextual snippet around the matched terms. *The agent can find the right page by keyword, without knowing its exact title. This works well even for a large set of documents.* |
 
 ## Create A New Blazing Story App With The MCP Server Feature
 
@@ -43,7 +43,7 @@ When you create a new Blazing Story app project, you can enable the MCP server f
 
 ![Creating a new Blazing Story app with the MCP Server option](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/add-a-new-project-mcp-option.png)
 
-Or, if you are working on dotnet CLI, you can do that by running the `dotnet new blazingstoryserver` command with the `-mcp` option, like below:
+If you use the dotnet CLI, run the `dotnet new blazingstoryserver` command with the `-mcp` option, like below.
 
 ```shell
 dotnet new blazingstoryserver -mcp
@@ -51,15 +51,15 @@ dotnet new blazingstoryserver -mcp
 
 ## Migrate Your Blazing Story App To Enable The MCP Server Feature
 
-To enable the MCP server feature in your existing Blazing Story app, you need to follow these steps:
+To enable the MCP server feature in your existing Blazing Story app, follow these steps. (The MCP server feature works only in a Blazing Story app running on Blazor Server.)
 
 1. Upgrade your Blazing Story app project to reference the latest version of the Blazing Story NuGet package.
 
 2. Add the `BlazingStory.McpServer` package reference to your Blazing Story app project.
 
-   If you are working on Visual Studio, you can do that by right-clicking the project in the solution explorer and selecting "Manage NuGet Packages...", then searching for the `BlazingStory.McpServer` package and installing it.
+   If you use Visual Studio, you can do that by right-clicking the project in the solution explorer and selecting "Manage NuGet Packages...", then searching for the `BlazingStory.McpServer` package and installing it.
 
-   If you are working on dotnet CLI, you can do that with the following command:
+   If you use the dotnet CLI, run the following command.
 
    ```shell
    dotnet add package BlazingStory.McpServer
@@ -95,9 +95,9 @@ To enable the MCP server feature in your existing Blazing Story app, you need to
 
 ## Usage
 
-The transport type of the MCP server feature of the Blazing Story is **Streamable HTTP**. It doesn't support STDIO transport type for now.
+The MCP server of Blazing Story uses the **Streamable HTTP** transport. It doesn't support the STDIO transport for now.
 
-Once you have enabled the MCP server feature in your Blazing Story app, you can access the MCP server at the `/mcp/blazingstory` endpoint of your Blazing Story app.
+Once you have enabled the MCP server feature, the MCP server is available at the `/mcp/blazingstory` endpoint of your Blazing Story app. For example, if your app runs at `http://localhost:5000`, connect your MCP client to `http://localhost:5000/mcp/blazingstory`.
 
 ## HTTP Transport Settings
 
