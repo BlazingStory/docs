@@ -6,7 +6,7 @@
 
 ## Example Scenario
 
-For the example scenario, you already have a Blazor WebAssembly application project, "MyBlazorWasmApp1", that includes the "Button" component.
+In this example scenario, you already have a Blazor WebAssembly application project, "MyBlazorWasmApp1", that includes the "Button" component.
 
 > [!NOTE]
 > Blazing Story supports Blazor Server application projects as well as Blazor WebAssembly application projects.
@@ -24,7 +24,7 @@ For the example scenario, you already have a Blazor WebAssembly application proj
 
 ## Preparation
 
-Close all Visual Studio IDE instances (if you use Visual Studio IDE), and install the "Blazing Story" project template with the following command. (This installation instruction is enough to execute once in your development environment.)
+Close all Visual Studio IDE instances (if you use Visual Studio IDE), and install the "Blazing Story" project template with the following command. (You need to run this command only once on your machine.)
 
 ```shell
 dotnet new install BlazingStory.ProjectTemplates
@@ -34,21 +34,16 @@ dotnet new install BlazingStory.ProjectTemplates
 
 ### Step 1 - Create A New Blazing Story App Project
 
-Open the solution file (.sln) with Visual Studio, and add a new **"Blazing Story (WebAssembly App)"** project from the project templates. (In this example scenario, we named it "MyBlazorWasmApp1.Stories")
+Open the solution file (.sln) with Visual Studio, and add a new **"Blazing Story (WebAssembly App)"** project from the project templates. (In this example scenario, we name it "MyBlazorWasmApp1.Stories".)
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/add-a-new-project.png)
 
 > [!NOTE]
-> If you are working on a Blazor Server application project, you should add a new **"Blazing Story (Server App)"** project instead of the "Blazing Story (WebAssembly App)" project.
+> If you are working on a Blazor Server application project, add a new **"Blazing Story (Server App)"** project instead of the "Blazing Story (WebAssembly App)" project.
+>
+> To use the [MCP server feature](./mcp-server-feature), add a new **"Blazing Story (Server App)"** project, and check the "Enable the MCP server feature" checkbox in the project creation dialog. The MCP server feature is not available in a Blazing Story app running on Blazor WebAssembly.
 
-> [!NOTE]
-> To use the MCP server feature, you need to add a new **"Blazing Story (Server App)"** project and check the "Enable the MCP server feature" checkbox in the project creation dialog.  
-> Note that the MCP server feature is not available in the Blazing Story app when running on Blazor WebAssembly.
-
-If you are working on dotnet CLI, you can do that with the following commands in a terminal.
-
-> [!NOTE]
-> Please remind again that this example scenario assumes that there is already a solution file (.sln) in the current directory with an existing Blazor WebAssembly app project.
+If you use the dotnet CLI, run the following commands in a terminal instead. These commands assume that the current directory already has the solution file (.sln) of the existing Blazor WebAssembly app project.
 
 ```shell
 # Create a new Blazing Story app
@@ -58,11 +53,9 @@ dotnet sln add ./MyBlazorWasmApp1.Stories/
 ```
 
 > [!NOTE]
-> If you are working on a Blazor Server application project, you should run the `dotnet new blazingstoryserver` command.
-
-> [!NOTE]
-> To use the MCP server feature, you need to run the `dotnet new blazingstoryserver -mcp` command.
-> Note that the MCP server feature is not available in the Blazing Story app when running on Blazor WebAssembly.
+> If you are working on a Blazor Server application project, run the `dotnet new blazingstoryserver` command instead.
+>
+> To use the MCP server feature, run the `dotnet new blazingstoryserver -mcp` command.
 
 The file layout will be the following tree.
 
@@ -77,11 +70,11 @@ The file layout will be the following tree.
 
 ### Step 2 - Add A Project Reference Of The Blazor Wasm App To The Blazing Story Project
 
-Next, add a project reference in the Blazing Story App project "MyBlazorWasmApp1.Stories" that refers to the Blazor WebAssembly app project "MyBlazorWasmApp1".
+Next, add a project reference from the Blazing Story app project "MyBlazorWasmApp1.Stories" to the Blazor WebAssembly app project "MyBlazorWasmApp1".
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/add-a-project-reference.png)
 
-If you are working on dotnet CLI, you can do that with the following commands in a terminal.
+If you use the dotnet CLI, run the following command in a terminal instead.
 
 ```shell
 dotnet add ./MyBlazorWasmApp1.Stories reference ./MyBlazorWasmApp1
@@ -98,19 +91,19 @@ dotnet add ./MyBlazorWasmApp1.Stories reference ./MyBlazorWasmApp1
 
 ### Step 3 - Add A "stories" File
 
-Add a new "stories" file to the Blazing Story App project "MyBlazorWasmApp1.Stories".
+Add a new "stories" file to the Blazing Story app project "MyBlazorWasmApp1.Stories".
 
 > [!TIP]
 > **AI-Assisted Story Creation**
 >
 > You can also have an AI coding assistant scaffold stories for you. Install the Blazing Story agent skills and instruct your AI agent to create a `.stories.razor` file. See [Agent Skills](./agent-skills) for details.
 
-A "stories" file is a normal Razor Component file (.razor), but it is annotated with the `[Stories]` attribute and includes a markup of the `<Stories>` component. There is no restriction on file layout of "stories" files, but usually, we place it in the "Stories" subfolder.
+A "stories" file is a normal Razor component file (.razor). It has the `[Stories]` attribute, and it contains the markup of the `<Stories>` component. You can place "stories" files in any folder of the project, but we usually place them in the "Stories" subfolder.
 
 > [!WARNING]
 > The file name of a "stories" file must end with ".stories.razor". When you build the app, Blazing Story reads the markup of each story only from the files with this name, for the "Show code" feature on the "Docs" pages. If a "stories" file has another name, its stories still work, but the "Show code" view has no code to show. See [The "Show code" View](./enhancing-documentation#the-show-code-view) for details.
 
-In this example scenario, we are going to write a "stories" for the `Button` component lived in the "MyBlazorWasmApp1" project, so we would add a new story file named "Button.stories.razor" in the "Stories" subfolder where is under the "MyBlazorWasmApp1.Stories" project.
+In this example scenario, we write stories for the `Button` component in the "MyBlazorWasmApp1" project. So we add a new "stories" file named "Button.stories.razor" to the "Stories" subfolder of the "MyBlazorWasmApp1.Stories" project.
 
 ```
 📂 (working directory)
@@ -125,9 +118,7 @@ In this example scenario, we are going to write a "stories" for the `Button` com
 
 ### Step 4 - Implement The "stories"
 
-Implement a stories.
-
-The "Button.stories.razor" would be like the below.
+Write the stories in the "Button.stories.razor" file, like below.
 
 ```razor
 @using MyBlazorWasmApp1.Components
@@ -144,16 +135,18 @@ The "Button.stories.razor" would be like the below.
 </Stories>
 ```
 
+See [Structure Of "stories"](./structure-of-stories) for what each part of this file means.
+
 ### Step 5 - Run It!
 
-If you are working on Visual Studio, right-click the "MyBlazorWasmApp1.Stories" project in the solution explorer to show the context menu, click the "Set as Startup Project" menu item, and hit the `Ctrl` + `F5` key.
+If you use Visual Studio, right-click the "MyBlazorWasmApp1.Stories" project in the Solution Explorer, and click the "Set as Startup Project" menu item. Then press `Ctrl` + `F5`.
 
-If you are working on dotnet CLI, you can do that with the following commands in a terminal.
+If you use the dotnet CLI, run the following command in a terminal instead.
 
 ```shell
 dotnet run --project ./MyBlazorWasmApp1.Stories
 ```
 
-Then you will see the clone of the "Storybook" built on Blazor! 🎉
+Then you will see the clone of "Storybook" built on Blazor! 🎉
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/first-run-of-blazingstory.gif)

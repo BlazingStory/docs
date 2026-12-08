@@ -9,10 +9,10 @@ The clone of ["Storybook"](https://storybook.js.org/) for Blazor, a frontend wor
 
 [![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/social-preview.png)](https://jsakamoto.github.io/BlazingStory/)
 
-The "Blazing Story" is built on **almost 100% Blazor native** (except only a few JavaScript helper codes), so you don't have to care about `npm`, `package.json`, `webpack`, and any JavaScript/TypeScript code. You can create a UI catalog application **on the Blazor way!**
+"Blazing Story" is built **almost 100% on Blazor** (only a few JavaScript helpers are used inside it). So you don't have to care about `npm`, `package.json`, `webpack`, or any JavaScript/TypeScript code. You can create a UI catalog application **the Blazor way!**
 
-In addition, Blazing Story integrates with AI coding assistants in two complementary ways: an [**MCP server feature**](./mcp-server-feature) that exposes story and component metadata to AI agents at runtime, and [**agent skills**](./agent-skills) that teach AI tools how to author stories and addons in idiomatic Blazing Story style.
+Blazing Story also works with AI coding assistants in two ways. The [**MCP server feature**](./mcp-server-feature) gives AI agents the information about your stories and components while the app is running. The [**agent skills**](./agent-skills) teach AI tools how to write stories and addons for Blazing Story.
 
-And once your components are cataloged, you can protect their appearance with [**visual regression testing**](./visual-regression-testing): a project template turns every story in your app into an automated screenshot test, so unintended visual changes are caught before they ship.
+Once your components are in the catalog, you can protect their appearance with [**visual regression testing**](./visual-regression-testing). A project template turns every story in your app into an automated screenshot test, so you notice an unintended visual change before you ship it.
 
-You can try it out from the live demonstration site at the following link: https://jsakamoto.github.io/BlazingStory/
+You can try it on the live demo site, <https://jsakamoto.github.io/BlazingStory/>.
