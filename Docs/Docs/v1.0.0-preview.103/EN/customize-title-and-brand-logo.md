@@ -9,13 +9,13 @@ If you want to customize the title of your Blazing Story app, set the `Title` pa
 </BlazingStoryApp>
 ```
 
-The string value specified in the `Title` parameter of the `BlazingStoryApp` will appear in the title of your Blazing Story app document and in the brand logo area placed at the top of the sidebar.
+The value of the `Title` parameter appears in the title of the browser tab and in the brand logo area at the top of the sidebar.
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/change-the-title.png)
 
 ## Customize The Brand Logo
 
-You can also replace the brand logo contents at the top of the sidebar entirely by marking up the `BrandLogoArea` render fragment parameter of the `BlazingStoryApp` component, like below.
+You can also replace the whole brand logo at the top of the sidebar with the `BrandLogoArea` render fragment parameter of the `BlazingStoryApp` component, like below.
 
 ```razor title="📄 App.razor"
 <BlazingStoryApp Title="My Story" ...>
@@ -32,12 +32,12 @@ You can also replace the brand logo contents at the top of the sidebar entirely 
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/customize-brand-logo.png)
 
-You can refer to the `BlazingStoryApp` component instance via the `context` argument, so you can retrieve the title string, which is specified in the `Title` parameter of the `BlazingStoryApp` component.
+The `context` argument of the `BrandLogoArea` render fragment is the instance of the `BlazingStoryApp` component. So you can get the value of its `Title` parameter with `@context.Title`.
 
 > [!NOTE]
-> The 'BlazingStoryApp' component instance is also provided as a cascade parameter value. So you can get the reference to the instance of the `BlazingStoryApp` component anywhere in your Razor component implemented in your Blazing Story app.
+> The `BlazingStoryApp` component instance is also provided as a cascading value. So any Razor component in your Blazing Story app can get it with a `[CascadingParameter]` property of the `BlazingStoryApp` type.
 
-If you want to only customize the logo icon or the URL of the link, not want to change the entire brand logo HTML contents, you can use the `BrandLogo` built-in component instead. The `BrandLogo` component will render the default design of the brand logo of the Blazing Story app and expose some parameters, such as `IconUrl`, `Url`, and `Title`, to customize them.
+If you want to change only the logo icon or the URL of the link, and keep the rest of the brand logo, use the built-in `BrandLogo` component instead. The `BrandLogo` component renders the default design of the brand logo, and it has the `IconUrl`, `Url`, and `Title` parameters to customize it.
 
 ```razor title="📄 App.razor"
 <BlazingStoryApp Title="My Story" ...>
@@ -50,4 +50,4 @@ If you want to only customize the logo icon or the URL of the link, not want to 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/customize-brand-logo-icon.png)
 
 > [!NOTE]
-> The `BrandLogo` component uses the `Title` parameter of the `BlazingStoryApp` component by default for rendering the title text inside it. But if the `BrandLogo` component's `Title` parameter is specified, the `BrandLogo` component uses it rather than the `Title` parameter of the `BlazingStoryApp` component.
+> By default, the `BrandLogo` component shows the `Title` parameter of the `BlazingStoryApp` component. If you set the `Title` parameter of the `BrandLogo` component, it shows that value instead.

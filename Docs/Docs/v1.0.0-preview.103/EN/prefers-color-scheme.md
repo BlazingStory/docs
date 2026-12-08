@@ -1,13 +1,13 @@
 # Prefers Color Scheme
 
-By default, the "Blazing Story" app respects the system's color scheme, such as "dark" or "light". If you want to keep the "Blazing Story" app's color scheme to be either "dark" or "light" regardless of the system's color scheme, you can do that by setting the `AvailableColorSchemes` parameter of the `BlazingStoryApp` component in your `App.razor` file.
+By default, the "Blazing Story" app follows the color scheme of the system, "dark" or "light". If you want the "Blazing Story" app to always use one color scheme regardless of the system, set the `AvailableColorSchemes` parameter of the `BlazingStoryApp` component in your `App.razor` file.
 
-If you set that parameter with `Dark` or `Light`, except `Both`, the "Blazing Story" app will be displayed with the specified color scheme regardless of the system's color scheme.
+The `AvailableColorSchemes` parameter accepts `Both` (the default), `Light`, or `Dark`. With `Light` or `Dark`, the "Blazing Story" app is always shown in that color scheme.
 
 ```razor title="📄 App.razor"
 <BlazingStoryApp 
     Assemblies="[typeof(App).Assembly]"  
     AvailableColorSchemes="AvailableColorSchemes.Light">
-    @* This app will be displayed "light" mode only 👆*@
+    @* This app is shown in the "light" mode only 👆*@
 </BlazingStoryApp>
 ```
