@@ -64,6 +64,17 @@ A panel component is a `.razor` file that appears as a new tab in the addon pane
 }
 ```
 
+#### When A Panel Throws An Exception
+
+Starting from v1.0.0-preview.101, an exception in a panel on the canvas page no longer stops the whole app. Blazing Story wraps each panel in an `ErrorBoundary`.
+
+- When a panel throws while it renders, in a lifecycle method, or in an event handler, only that panel stops. It shows "This panel stopped because of an error." and a Retry button.
+- The tab title of the stopped panel becomes the name of the panel's component type, such as `MyPanel`.
+- When the user selects another story, every stopped panel tries again.
+
+> [!WARNING]
+> `ErrorBoundary` cannot catch an exception thrown by `Dispose` or `DisposeAsync`. Such an exception still stops the whole app. So the `Dispose` and `DisposeAsync` methods of a panel must not throw, even when the panel failed to initialize (for example, when its JavaScript module failed to load).
+
 ### Preview Decorator Component
 
 A preview decorator is a Blazor component that is **rendered as a sibling** of the story in the same preview frame. It does not wrap or receive the story content; instead, it renders its own HTML (for example, a `<style>` tag, an overlay `<div>`, or nothing visible at all) and uses the cascading parameters below to react to the current story and toolbar state.
@@ -73,6 +84,7 @@ A preview decorator is a Blazor component that is **rendered as a sibling** of t
 | `[CascadingParameter(Name = "Globals")]` | `IReadOnlyDictionary<string, string>?` | Global arguments written by toolbar content components |
 | `[CascadingParameter(Name = "Args")]` | `IReadOnlyDictionary<string, string>?` | The current story's control arguments |
 | `[CascadingParameter(Name = "Story")]` | `IStory?` | The currently displayed story |
+| `[CascadingParameter]` | `ViewMode?` | The page that shows the preview frame (see [ViewMode Inside The Preview Frame](#viewmode-inside-the-preview-frame)) |
 
 A common pattern is to inject a `<style>` tag whose content depends on the `Globals` dictionary, similar to how the built-in Grid addon conditionally loads a stylesheet. The following example renders a CSS outline on the preview body when the toolbar toggle is on:
 
@@ -261,6 +273,31 @@ Use `ViewMode.Story` for most toolbar and panel addons. To show a component in a
 ```csharp
 match: _ => true
 ```
+
+### ViewMode Inside The Preview Frame
+
+Starting from v1.0.0-preview.101, the same `ViewMode` enum is also used inside the preview frame. A nullable `ViewMode` value is cascaded to the stories, the layouts, and the preview decorators. It tells which page of Blazing Story shows the frame.
+
+| Value | Meaning |
+|-------|---------|
+| `ViewMode.Story` | The canvas page shows the frame. |
+| `ViewMode.Docs` | A Docs page shows the frame. |
+| `null` | No page of Blazing Story shows the frame. For example, the frame is opened in a new tab (as in visual regression tests), or a page of another origin embeds it. |
+
+A preview decorator, a story, or a layout can receive the value like this.
+
+```razor
+@using BlazingStory.Addons
+
+@code {
+    [CascadingParameter]
+    public ViewMode? HostViewMode { get; set; }
+}
+```
+
+The same preview frame can move between a Docs page and the canvas page without navigating. When that happens, the value changes and the component renders again. So a preview decorator can start some work when the frame comes to the canvas page. For example, the built-in Accessibility addon uses this value to run its check only on the canvas page.
+
+Blazing Story renders the story only after the value is known. So `null` never means "not known yet".
 
 ## Step 3: Register the Addon
 

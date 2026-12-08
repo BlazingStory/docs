@@ -66,8 +66,27 @@ The `<body>` element of the preview frame has a `data-bs-parent-frame` attribute
 |---|---|
 | `"docs"` | The frame is embedded inside a Docs page |
 | `"story"` | The frame is displayed as a standalone Story page |
+| `"unknown"` | No page of Blazing Story shows the frame, for example when `iframe.html` is opened in a new tab (as in visual regression tests) |
 
 Use this to apply different styling depending on the context.
+
+In C# code, a layout can receive the same information as a cascaded `ViewMode?` value instead (starting from v1.0.0-preview.101). Its value is `ViewMode.Docs`, `ViewMode.Story`, or `null`, which match the three values of the attribute above.
+
+```razor
+@inherits LayoutComponentBase
+@using BlazingStory.Addons
+
+<div class="@(HostViewMode == ViewMode.Docs ? "compact" : "")">
+    @Body
+</div>
+
+@code {
+    [CascadingParameter]
+    public ViewMode? HostViewMode { get; set; }
+}
+```
+
+See [ViewMode Inside The Preview Frame](./addons/creating-addons#viewmode-inside-the-preview-frame) for more details.
 
 #### Controlling Body Margin
 
