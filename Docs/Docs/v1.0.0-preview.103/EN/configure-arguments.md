@@ -1,5 +1,39 @@
 # Configure Arguments
 
+## Built-in Controls
+
+The "Controls" panel chooses a control for each component parameter by the type of the parameter.
+
+| Parameter type | Control in the "Controls" panel |
+|---|---|
+| `string` | A text area (a color picker with `ControlType.Color`) |
+| `bool` | A toggle button |
+| `enum` types | A radio button group (a dropdown list with `ControlType.Select`) |
+| Numeric types, such as `int` and `double` | A number input |
+| `DateOnly` | A date input (year, month, and day) |
+| `TimeOnly` | A time input, including seconds |
+| `DateTime` | A date and time input, including seconds |
+| `DateTimeOffset` | A date and time input, including seconds |
+| Arrays and lists, such as `string[]` and `List<int>` | A list of items, with buttons to add and remove an item |
+| `RenderFragment` | A text area (see [below](#configure-component-parameters-which-type-is-renderfragment)) |
+| Any other type | No control. The panel shows only the current value as text. |
+
+For the nullable forms of `bool`, the numeric types, and the date and time types (such as `int?` and `DateOnly?`), the panel also shows a radio button that sets the value to `null`. When a parameter has no value yet, the panel shows a button such as "Set number" instead of the control. You click it to give the parameter a value.
+
+### Date And Time Controls
+
+Starting from v1.0.0-preview.102, the "Controls" panel has controls for the `DateOnly`, `TimeOnly`, `DateTime`, and `DateTimeOffset` types. They use the date and time inputs of the browser.
+
+- The "Set value" button of these types sets the current date and time.
+- The input for `DateTimeOffset` has no time zone. So the panel keeps the offset of the current value. If there is no current value, the offset is zero.
+- The "Show code" view of a "Docs" page shows these arguments as C# expressions, such as `new DateOnly(2026, 6, 4)`.
+
+A story can set the initial value with `<Arg>` (see [Configure The Initial Value Of The Component Parameter](#configure-the-initial-value-of-the-component-parameter)), like this.
+
+```razor
+<Arg For="_ => _.DateOnlyValue" Value="new DateOnly(2026, 6, 4)" />
+```
+
 ## Configure The Control Type
 
 You can configure the type of control for the component parameters via the `<ArgType>` component inside the `<Stories>` component. The `For` lambda expression parameter of the `<ArgType>` component indicates which parameters to be applied the control type configuration. And the `Control` parameter of the `<ArgType>` component is used for specifying which type of control is used in the "Controls" panel to input parameter value.
