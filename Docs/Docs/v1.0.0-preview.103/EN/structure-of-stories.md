@@ -9,3 +9,20 @@
 - The markup inside the `<Template>` render fragment is also what the "Show code" button on the "Docs" page shows. See [The "Show code" View](./enhancing-documentation#the-show-code-view).
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/structure-of-story.png)
+
+## Stories In Another Assembly
+
+Blazing Story looks for stories and custom pages only in the assemblies passed to the `Assemblies` parameter of the `<BlazingStoryApp>` component. The project templates pass only the assembly of the Blazing Story app itself.
+
+```razor
+<BlazingStoryApp Assemblies="[typeof(App).Assembly]" ... />
+```
+
+If your `.stories.razor` files (or custom pages) live in another project, such as a shared Razor class library, add a project reference to that project. Then add its assembly to the list. You can use any type from that project to get the assembly.
+
+```razor
+<BlazingStoryApp Assemblies="[typeof(App).Assembly, typeof(MySharedStories.Marker).Assembly]" ... />
+```
+
+> [!NOTE]
+> Blazing Story does not report an error for stories in an assembly that is not listed. They simply do not appear in the sidebar.
