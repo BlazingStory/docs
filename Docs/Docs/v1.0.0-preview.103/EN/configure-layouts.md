@@ -17,7 +17,7 @@ Centers the story content both horizontally and vertically within the preview fr
 </BlazingStoryApp>
 ```
 
-Use this when you want to see a component in isolation, centered in the available space — ideal for buttons, badges, icons, and other compact UI elements.
+Use this when you want to see a component in isolation, centered in the available space. It is a good fit for buttons, badges, icons, and other compact UI elements.
 
 ### FullFrameLayout
 
@@ -60,15 +60,21 @@ A story rendered with the layout above will be wrapped in `<YourThemeProvider>` 
 
 #### Detecting the Frame Context
 
-The `<body>` element of the preview frame has a `data-bs-parent-frame` attribute that indicates the context in which the frame is displayed:
+The `<body>` element of the preview frame has a `data-bs-parent-frame` attribute. It tells which page of Blazing Story shows the frame.
 
-| Value | Context |
+| Value | Which page shows the frame |
 |---|---|
-| `"docs"` | The frame is embedded inside a Docs page |
-| `"story"` | The frame is displayed as a standalone Story page |
-| `"unknown"` | No page of Blazing Story shows the frame, for example when `iframe.html` is opened in a new tab (as in visual regression tests) |
+| `"docs"` | A Docs page |
+| `"story"` | The canvas page of a story |
+| `"unknown"` | No page of Blazing Story. For example, `iframe.html` is opened in a new tab (as in visual regression tests). |
 
-Use this to apply different styling depending on the context.
+Use this attribute in CSS to apply different styles for each page, like this.
+
+```css
+body[data-bs-parent-frame="docs"] .my-layout {
+    padding: 0;
+}
+```
 
 In C# code, a layout can receive the same information as a cascaded `ViewMode?` value instead (starting from v1.0.0-preview.101). Its value is `ViewMode.Docs`, `ViewMode.Story`, or `null`, which match the three values of the attribute above.
 
@@ -119,13 +125,13 @@ For complete implementation examples, see the built-in layout components in the 
 
 ## Specifying Layouts
 
-You can specify a layout at three levels. These layouts do **not** override each other — instead, they are **nested**: the application-level layout wraps the outermost layer, the stories-level layout wraps inside it, and the story-level layout wraps the innermost layer around the story content.
+You can specify a layout at three levels. These layouts do **not** override each other. Instead, they are **nested**. The application-level layout is the outermost layer, the stories-level layout is inside it, and the story-level layout is the innermost layer around the story content.
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/order-of-applying-layouts.png)
 
 ### Application Level
 
-Set the outermost layout for all stories via the `DefaultLayout` property of `<BlazingStoryApp>` in your `App.razor`:
+Set the outermost layout for all stories with the `DefaultLayout` parameter of `<BlazingStoryApp>` in your `App.razor`.
 
 ```razor title="📄 App.razor"
 <BlazingStoryApp ... DefaultLayout="typeof(DefaultLayout)">

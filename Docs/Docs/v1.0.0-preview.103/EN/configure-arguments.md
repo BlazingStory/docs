@@ -1,5 +1,7 @@
 # Configure Arguments
 
+The values passed to the parameters of the component in a story are called "arguments". Users can change them at runtime in the "Controls" panel. This page explains which controls the "Controls" panel shows, and how a story can configure them and the initial values of the arguments.
+
 ## Built-in Controls
 
 The "Controls" panel chooses a control for each component parameter by the type of the parameter.
@@ -15,10 +17,12 @@ The "Controls" panel chooses a control for each component parameter by the type 
 | `DateTime` | A date and time input, including seconds |
 | `DateTimeOffset` | A date and time input, including seconds |
 | Arrays and lists, such as `string[]` and `List<int>` | A list of items, with buttons to add and remove an item |
-| `RenderFragment` | A text area (see [below](#configure-component-parameters-which-type-is-renderfragment)) |
+| `RenderFragment` | A text area (see [below](#configure-component-parameters-of-the-renderfragment-type)) |
 | Any other type | No control. The panel shows only the current value as text. |
 
-For the nullable forms of `bool`, the numeric types, and the date and time types (such as `int?` and `DateOnly?`), the panel also shows a radio button that sets the value to `null`. When a parameter has no value yet, the panel shows a button such as "Set number" instead of the control. You click it to give the parameter a value.
+For the nullable forms of `bool`, the numeric types, and the date and time types (such as `int?` and `DateOnly?`), the panel also shows a radio button that sets the value to `null`. When a parameter of these types or an array parameter has no value yet, the panel shows a button such as "Set number" instead of the control. Click it to give the parameter a value.
+
+If none of these controls fits a parameter, you can [provide your own custom parameter controller](#provide-your-own-custom-parameter-controller).
 
 ### Date And Time Controls
 
@@ -36,9 +40,9 @@ A story can set the initial value with `<Arg>` (see [Configure The Initial Value
 
 ## Configure The Control Type
 
-You can configure the type of control for the component parameters via the `<ArgType>` component inside the `<Stories>` component. The `For` lambda expression parameter of the `<ArgType>` component indicates which parameters to be applied the control type configuration. And the `Control` parameter of the `<ArgType>` component is used for specifying which type of control is used in the "Controls" panel to input parameter value.
+You can change the control of a component parameter with the `<ArgType>` component inside the `<Stories>` component. The `For` lambda expression parameter of the `<ArgType>` component specifies the target parameter. The `Control` parameter of the `<ArgType>` component specifies the type of the control that the "Controls" panel uses for it.
 
-For example, if you apply the `ControlType.Color` control type to the `BackgroundColor` parameter like this, 
+For example, apply the `ControlType.Color` control type to the `BackgroundColor` parameter like this.
 
 ```razor
 <Stories TComponent="Button">
@@ -46,11 +50,11 @@ For example, if you apply the `ControlType.Color` control type to the `Backgroun
     ...
 ```
 
-you will be able to specify the component's background color with the color picker, like in the following picture.
+Then you can specify the background color of the component with the color picker, like in the following picture.
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/control-type-colorpicker.png)
 
-For another example, you can make the "Controls" panel use dropdown list control to choose one of the values of the `enum` type instead of the radio button group control, with the following code.
+For another example, the following code makes the "Controls" panel use a dropdown list, instead of a radio button group, to choose a value of an `enum` type.
 
 ```razor
 <Stories TComponent="Button">
@@ -59,7 +63,7 @@ For another example, you can make the "Controls" panel use dropdown list control
     ...
 ```
 
-Then, you will get the result in the following picture.
+Then you will get the result in the following picture.
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/control-type-dropdownlist.png)
 
@@ -82,7 +86,7 @@ To remove a parameter from the "Controls" panel completely, see [Hide A Paramete
 
 ## Configure The Initial Value Of The Component Parameter
 
-You can specify the initial value of the component parameter by using the `<Arg>` component inside the `<Arguments>` render fragment parameter of the `<Story>` component like this:
+You can specify the initial value of a component parameter with the `<Arg>` component inside the `<Arguments>` render fragment parameter of the `<Story>` component, like this.
 
 ```razor
     ...
@@ -118,13 +122,14 @@ Starting from v1.0.0-preview.103, you can hide a component parameter completely 
 
 `Hidden` and `Control` are separate settings, so you can set both on the same `<ArgType>`. A custom parameter controller or an addon can read this setting with the read-only `IComponentParameter.Hidden` property.
 
-## Configure Component Parameters Which Type Is `RenderFragment`
+## Configure Component Parameters Of The `RenderFragment` Type
 
-Blazing Story supports the `RenderFragment` type parameter in its control panel. For example, if you have a story for a component such as having a `RenderFragment ChildContent` parameter, you can dynamically set text to that `ChildContent` parameter from the "Controls" panel UI at runtime.
+The "Controls" panel supports parameters of the `RenderFragment` type. For example, if a component has a `RenderFragment ChildContent` parameter, users can set text to that parameter from the "Controls" panel at runtime.
 
-(NOTICE: Currently, Blazing Story allows you to set only text to the `RenderFragment` type parameter in the "Controls" panel UI. You cannot set fragments consisting of other components or HTML tags to the `RenderFragment` type parameter. This is a limitation of Blazing Story.)
+> [!NOTE]
+> Currently, the "Controls" panel can set only text to a `RenderFragment` parameter. It cannot set a fragment that contains other components or HTML tags. This is a limitation of Blazing Story.
 
-However, if you mark up the `ChildContent` parameter inside of the component's markup, you will not be able to set text to that parameter from the "Controls" panel UI. Because the `ChildContent` parameter is already set with the component's markup.
+However, if you write the child content inside the component's markup in the `<Template>`, users cannot set text to that parameter from the "Controls" panel, because the markup already sets the `ChildContent` parameter.
 
 ```razor
     ...
@@ -196,7 +201,7 @@ The `ParameterControllerContext` exposes the following members:
 | `Value` (`object?`) | The current value of the parameter. Cast it to the parameter's actual type to read it. |
 | `Parameter` (`IComponentParameter`) | The metadata of the parameter this controller is bound to. |
 | `Key` (`string`) | A unique key that identifies this controller instance (useful for element `id` and `name` attributes). |
-| `OnInput` (`EventCallback`) | The callback invoked when the value changes. You normally don't use this directly — call `OnInputAsync(...)` instead. |
+| `OnInput` (`EventCallback`) | The callback invoked when the value changes. You normally don't use it directly. Call `OnInputAsync(...)` instead. |
 
 ### Example
 
@@ -248,7 +253,9 @@ The following controller renders one checkbox per flag of a `[Flags]` enum. It r
 }
 ```
 
-With this in place, the "Controls" panel uses your component to edit the parameter, while everything else — the story rendering, the initial value, and so on — keeps working as before.
+With this in place, the "Controls" panel uses your component to edit the parameter. Everything else, such as the story rendering and the initial value, keeps working as before.
+
+Starting from v1.0.0-preview.103, an exception in your controller stops only its own row of the "Controls" panel. The row shows "This control stopped because of an error.", and the other rows keep working. The stopped row tries again when the value of its parameter changes.
 
 ### Reference Implementation
 
