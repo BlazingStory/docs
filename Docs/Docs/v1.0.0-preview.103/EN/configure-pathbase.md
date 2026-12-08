@@ -2,23 +2,19 @@
 
 ## Blazing Story WebAssembly App
 
-To configure the path base for your Blazing Story WebAssembly App, you need to update the `href` property of the `<base />` element in both the `wwwroot/index.html` and `wwwroot/iframe.html` files. This property determines the base URL for your application.
-
-Here's an example of how to set the path base:
+When you host your Blazing Story WebAssembly App under a subpath, such as `https://example.com/foo/`, change the `href` attribute of the `<base />` element in both the `wwwroot/index.html` and `wwwroot/iframe.html` files. This attribute determines the base URL of your application.
 
 ```html
 <base href="/foo/" />
 ```
 
-In this example, the path base is set to `/foo/`. This means that all relative URLs in your application will be resolved against this base URL.
-
-Make sure to adjust the path base according to your application's deployment structure.
+In this example, the path base is set to `/foo/`. All relative URLs in your application are resolved against this base URL. Note that the value must end with a slash.
 
 ## Blazing Story Server App
 
 ### Deploying To Subdirectories In IIS As A Virtual Application
 
-If you are deploying your Blazing Story Server App as a virtual application in IIS, **you don't need to do anything special** to configure the path base. IIS and the ASP.NET Core module automatically handle the path base for virtual applications, and your application will work correctly in any subdirectory without any additional configuration. However, ensure that your application is correctly configured to run as a virtual application in IIS.
+If you deploy your Blazing Story Server App as a virtual application in IIS, **you don't need to do anything special** to configure the path base. IIS and the ASP.NET Core Module handle the path base of a virtual application automatically, so your application works in any subdirectory without additional configuration. Just make sure that your application is configured to run as a virtual application in IIS.
 
 !["/foo" virtual app subdirectory in IIS](assets/configure-pathbase-001-IIS.png)
 
@@ -60,7 +56,7 @@ http {
 
 #### Configure The Blazing Story Server App
 
-On the Blazing Story Server App side, you need to configure the `UsePathBase` middleware in the `Program.cs` file to handle requests to the target subpath appropriately:
+On the Blazing Story Server App side, add the `UsePathBase` middleware in the `Program.cs` file, so that the app handles the requests to the target subpath.
 
 ```cs
 ...
@@ -78,49 +74,49 @@ app.MapRazorComponents<BlazingStoryServerComponent<IndexPage, IFramePage>>()
 app.Run();
 ```
 
-With this combination of reverse proxy configuration and `UsePathBase` middleware, your Blazing Story Server App will work correctly under the specified subpath.
+With this reverse proxy configuration and the `UsePathBase` middleware, your Blazing Story Server App works under the specified subpath.
 
-You can find a complete working example using nginx as a reverse proxy in the following GitHub repository:
+You can find a complete working example that uses nginx as a reverse proxy in the following GitHub repository.
 
 - https://github.com/BlazingStory/samples/tree/main/pathbase/nginx
 
 ### Changing The Path Base Of The Blazing Story App Component
 
-To change the path base of the Blazing Story Server App component (not the entire application URL), you can use the `IApplicationBuilder.Map(string pathMatch, Func<IApplicationBuilder> configuration)` method in the `Program.cs` file of your Blazing Story Server App. Here's an example:
+You can also map only the Blazing Story app component to a subpath, and keep the other parts of your application at the root URL or at other paths. To do this, use the `IApplicationBuilder.Map(string pathMatch, Action<IApplicationBuilder> configuration)` method in the `Program.cs` file of your Blazing Story Server App, like below.
 
 ```cs
 app.Map("/stories", appBuilder =>
 {
+    appBuilder.UseStaticFiles();
     appBuilder.UseRouting();
     appBuilder.UseAntiforgery();
     appBuilder.UseEndpoints(endpoints =>
     {
-        endpoints.MapStaticFiles(); // If you are using .NET 8, use "appBuilder.UseStaticFiles();" instead.
         endpoints.MapRazorComponents<BlazingStoryServerComponent<IndexPage, IFramePage>>()
             .AddInteractiveServerRenderMode();
     });
 });
 ```
 
-In this example, the Blazing Story Server App component is mapped to the `/stories` path. This means that the Blazing Story App component will be accessible at `http://<your-domain>/stories`, while the rest of your application can still be accessed at the root URL or other paths as needed. If you add the following code after the code above, a Blazor Server App based on the `DefaultApp.razor` application component will work under the root URL:
+In this example, the Blazing Story app component is mapped to the `/stories` path. So the Blazing Story app is available at `http://<your-domain>/stories`. If you add the following code after the code above, a Blazor Server app based on the `DefaultApp.razor` application component works under the root URL.
 
 ```cs
+app.UseStaticFiles();
 app.UseRouting();
 app.UseAntiforgery();
 #pragma warning disable ASP0014
 app.UseEndpoints(endpoints =>
 {
-    endpoints.MapStaticFiles(); // If you are using .NET 8, use "appBuilder.UseStaticFiles();" instead.
     endpoints.MapRazorComponents<DefaultApp>()
         .AddInteractiveServerRenderMode();
 });
 #pragma warning restore ASP0014
 ```
 
-The result will be a single Blazing Story Server App hosting multiple Blazor Server Apps, each under different path bases. The following GIF shows an example of such an application:
+The result is a single server app that hosts the Blazing Story app and another Blazor Server app, each under a different path base. The following GIF shows an example of such an application.
 
 ![](assets/configure-pathbase-004-multi-apps.gif)
 
-You can get the complete source code for the sample above from the following URL:
+You can get the complete source code of the sample above from the following URL.
 
 - https://github.com/BlazingStory/samples/tree/main/pathbase/multi-branches
