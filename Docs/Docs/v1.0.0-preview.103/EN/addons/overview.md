@@ -13,7 +13,7 @@ There are three types of component slots that an addon can contribute to:
 | Type | Location | Typical use |
 |------|----------|-------------|
 | **Toolbar content** | Toolbar above the story canvas | Toggle switches, drop-down menus, buttons that affect preview state |
-| **Panel** | Add-on panel tabs below the canvas | Information displays, logs, property editors |
+| **Panel** | Tabs of the addon panel below the canvas | Information displays, logs, property editors |
 | **Preview decorator** | Rendered alongside the story in the preview frame | Injecting CSS rules, applying JavaScript-driven side effects (e.g., background color, event interception), or rendering additional DOM content |
 
 ## NuGet Packages
@@ -56,14 +56,20 @@ Blazing Story comes with the following addons pre-installed:
 
 A toolbar content component often needs to communicate its state to a preview decorator. For example, the **Background** addon toolbar sets a background color that the preview decorator then applies to the canvas.
 
-This is done via `GlobalArguments`, a dictionary-like object provided by the Blazing Story runtime. Both toolbar content components and preview decorators receive a `GlobalArguments` instance as a `[CascadingParameter]`. Any value written by a toolbar component is automatically propagated to the decorator.
+This is done with "global arguments". A toolbar content component receives a `GlobalArguments` object, a dictionary-like object provided by the Blazing Story runtime, as a cascading parameter. A value that the toolbar content component writes into it is sent to the preview frame automatically. A preview decorator runs inside the preview frame, so it does not receive the `GlobalArguments` object. Instead, it receives the same values as a read-only dictionary named `"Globals"`, where every value is converted to a string.
 
 ```csharp
-// Toolbar component: write a value
-Globals["myAddon.value"] = someValue;
+// Toolbar content component: write a value
+[CascadingParameter]
+public GlobalArguments Globals { get; set; } = default!;
+...
+Globals["myAddon.enabled"] = true;
 
-// Preview decorator: read the value
-if (Globals.TryGetValue("myAddon.value", out var value)) { ... }
+// Preview decorator: read the value (it arrives as the string "True")
+[CascadingParameter(Name = "Globals")]
+public IReadOnlyDictionary<string, string>? Globals { get; set; }
+...
+if (Globals?.TryGetValue("myAddon.enabled", out var value) == true) { ... }
 ```
 
 See [Creating Custom Addons](./creating-addons) for a full walkthrough.

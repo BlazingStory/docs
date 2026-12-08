@@ -44,9 +44,17 @@ A toolbar content component is a `.razor` file that renders a button, icon, or d
 
 ### Panel Component
 
-A panel component is a `.razor` file that appears as a new tab in the addon panel below the canvas. Use the `<PanelTitle>` component to supply the tab label. The `<PanelTitle>` content is rendered via a `SectionContent` mechanism; it does not appear inline in your component markup.
+A panel component is a `.razor` file that appears as a new tab in the addon panel below the canvas. Use the `<PanelTitle>` component to supply the tab label. The content of `<PanelTitle>` is shown in the tab, not inline in the markup of your component, because Blazing Story renders it through a `SectionContent`.
+
+A panel component can receive the following cascading parameters.
+
+| Cascading parameter | Type | Description |
+|---------------------|------|-------------|
+| `[CascadingParameter(Name = "Story")]` | `IStory?` | The currently displayed story |
+| `[CascadingParameter]` | `ViewMode` | The page that shows the panel (see [ViewMode](#viewmode)) |
 
 ```razor title="MyPanel.razor"
+@using BlazingStory.Abstractions
 
 @* Set the tab title *@
 <PanelTitle>My Panel</PanelTitle>
@@ -54,13 +62,13 @@ A panel component is a `.razor` file that appears as a new tab in the addon pane
 @* Panel body *@
 <div style="padding: 16px;">
     <p>Custom panel content goes here.</p>
-    <p>Value from toolbar: @_value</p>
+    <p>Current story: @Story?.Title / @Story?.Name</p>
 </div>
 
 @code {
-    private string? _value;
-
-    // Optionally, inject services or cascade values here.
+    /// <summary>The story that is currently displayed.</summary>
+    [CascadingParameter(Name = "Story")]
+    public IStory? Story { get; set; }
 }
 ```
 
@@ -77,7 +85,7 @@ Starting from v1.0.0-preview.101, an exception in a panel on the canvas page no 
 
 ### Preview Decorator Component
 
-A preview decorator is a Blazor component that is **rendered as a sibling** of the story in the same preview frame. It does not wrap or receive the story content; instead, it renders its own HTML (for example, a `<style>` tag, an overlay `<div>`, or nothing visible at all) and uses the cascading parameters below to react to the current story and toolbar state.
+A preview decorator is a Blazor component that is **rendered as a sibling** of the story in the same preview frame. It does not wrap or receive the story content. Instead, it renders its own HTML (for example, a `<style>` tag, an overlay `<div>`, or nothing visible at all) and uses the cascading parameters below to react to the current story and toolbar state.
 
 | Cascading parameter | Type | Description |
 |---------------------|------|-------------|
@@ -111,7 +119,7 @@ A common pattern is to inject a `<style>` tag whose content depends on the `Glob
 > [!NOTE]
 > Values in `Globals` are always serialized as strings. A `bool` written as `Globals["key"] = true` arrives in the decorator as the string `"True"`.
 
-For side effects that require JavaScript (such as changing background color or intercepting DOM events), inject `IJSRuntime` and invoke your JS from `OnAfterRenderAsync`, exactly how the built-in Background and Actions addons work.
+For side effects that require JavaScript (such as changing background color or intercepting DOM events), inject `IJSRuntime` and call your JavaScript from `OnAfterRenderAsync`, in the same way as the built-in Background and Actions addons.
 
 The examples above use plain HTML elements to illustrate the fundamentals. In practice, you can build polished, consistent-looking addons using the reusable components described below.
 
