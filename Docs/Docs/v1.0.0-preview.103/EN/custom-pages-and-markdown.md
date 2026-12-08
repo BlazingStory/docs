@@ -1,8 +1,8 @@
 # Custom Pages & Markdown
 
-Blazing Story allows you to add custom pages that can include any content you want. These pages will be shown in the sidebar's navigation tree. It is helpful for adding a "Welcome" page, "Getting Started" page, or any other custom page. The custom pages are a Razor component so you can use any Blazor features.
+Blazing Story allows you to add custom pages that can include any content you want. These pages are shown in the sidebar navigation tree. They are useful for a "Welcome" page, a "Getting Started" page, and so on. A custom page is a Razor component, so you can use any Blazor feature in it.
 
-You can add a custom page by creating a new Razor component file with the `[CustomPage]` attribute, like below. (The pages only need the `CustomPage` attribute, no filename requirements like "page.custom.razor.")
+To add a custom page, create a new Razor component file with the `[CustomPage]` attribute, like below. Only the attribute matters, so the file name can be anything.
 
 ```razor
 @attribute [CustomPage("Examples/Getting Started")]
@@ -14,11 +14,13 @@ You can add a custom page by creating a new Razor component file with the `[Cust
 
 ```
 
-After creating a custom page like the one above, you will see the custom page like the following example.
+Then you will see the custom page like the following example.
 
 ![Example of Custom Pages](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/example-of-custom-pages.png)
 
-You can set the custom page's position in the sidebar navigation tree by specifying the title string of the `CustomPage` attribute parameter, which includes a slash separator. The slash separator works to represent the hierarchy of the sidebar navigation tree, like the one inside the `Stories` attribute parameter.
+The title string of the `CustomPage` attribute decides the position of the custom page in the sidebar navigation tree. Slashes in the title separate the levels of the tree, in the same way as the title of the `Stories` attribute.
+
+If your custom pages live in another project, such as a shared Razor class library, see [Stories In Another Assembly](./structure-of-stories#stories-in-another-assembly).
 
 ## Using Markdown Files For Custom Pages
 
@@ -32,7 +34,7 @@ To use Markdown files as Custom Pages:
    dotnet add package MD2RazorGenerator
    ```
 
-2. Create Markdown (.md) files in your project and use YAML frontmatter with the `$attribute` key to specify the `CustomPage` attribute:
+2. Create Markdown (.md) files in your project and use the YAML front matter with the `$attribute` key to specify the `CustomPage` attribute:
 
    ```markdown
    ---
@@ -44,7 +46,7 @@ To use Markdown files as Custom Pages:
    ...
    ```
 
-3. The MD2RazorGenerator will automatically convert your Markdown files into Razor components with the `CustomPage` attribute applied.
+3. MD2RazorGenerator automatically converts your Markdown files into Razor components with the `CustomPage` attribute applied.
 
 This approach combines the simplicity of Markdown for documentation with the power of Blazor's component model.
 

@@ -1,12 +1,12 @@
 # Enhancing Documentation
 
-By default, the "Docs" pages in Blazing Story do not contain detailed descriptions.
+By default, the "Docs" pages in Blazing Story do not contain detailed descriptions. This page explains how to add descriptions to the parameters, the components, and the stories, and what the "Show code" view of the "Docs" pages shows.
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/docs-page-with-no-description.png)
 
 ## Adding Descriptions to Parameters
 
-To add more detailed descriptions of component parameters to the "Docs" pages, write a summary of the component parameters in your UI component’s .razor file using the ["XML document comment"](https://learn.microsoft.com/dotnet/csharp/language-reference/xmldoc/) format, as shown below.
+To add descriptions of component parameters to the "Docs" pages, write a summary of each parameter in the .razor file of your UI component, in the ["XML documentation comment"](https://learn.microsoft.com/dotnet/csharp/language-reference/xmldoc/) format, as shown below.
 
 ```razor
 @code {
@@ -28,13 +28,13 @@ To add more detailed descriptions of component parameters to the "Docs" pages, w
     ...
 ```
 
-And next, enable generating an XML documentation file in your UI component library's project file (.csproj).
+Next, turn on the generation of the XML documentation file in the project file (.csproj) of your UI component library.
 
-If you are working on Visual Studio, you can do that by turning on the option "Documentation file - Generate a file containing API documentation" from the property GUI window of the project (You can find that option in the "Build" > "Output" category. You can also find it more easily by searching with the "Documentation file" keyword inside the project property GUI window).
+If you use Visual Studio, turn on the "Documentation file - Generate a file containing API documentation" option in the properties window of the project. You can find that option in the "Build" > "Output" category, or by searching for "Documentation file" in the properties window.
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/configure-xml-doc-comment.png)
 
-Or, you can also do that by adding the `<GenerateDocumentationFile>` MSBuild property with `true` in a project file (.csproj) of your UI component library, like below.
+Or, set the `<GenerateDocumentationFile>` MSBuild property to `true` in the project file (.csproj) of your UI component library, like below.
 
 ```xml
 <!-- 📄 This is a project file (.csproj) of your UI component library -->
@@ -50,11 +50,11 @@ After doing that, the XML documentation comments you added to parameters will ap
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/docs-page-with-parameter-description.png)
 
-## Adding Descriptions to Component
+## Adding Descriptions to Components
 
-To add a description for the component itself, rather than for each of its parameters, you have to create a partial class file for the .razor file.
+To add a description of the component itself, rather than of each of its parameters, create a partial class file for the .razor file. (A .razor file has no place to write an XML documentation comment for the component class.)
 
-For example, if you have a "Button.razor" component, you should add a corresponding "Button.razor.cs" file to your project and include the component's summary in that .razor.cs file, as shown below.
+For example, if you have a "Button.razor" component, add a "Button.razor.cs" file next to it, and write the summary of the component in that file, as shown below.
 
 ```csharp
 // 📄 This is a partial class file "Button.razor.cs" 
@@ -70,15 +70,15 @@ public partial class Button
 }
 ```
 
-After doing that, the XML documentation comments you added will appear on the "Docs" pages.
+After doing that, the summary of the component will appear on the "Docs" pages.
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/docs-page-with-component-description.png)
 
 ## Adding Descriptions to Individual Stories
 
-You can provide descriptions for individual stories in addition to component and parameter descriptions. This is useful for explaining a particular story's specific context or purpose.
+You can also add a description to each story. This is useful to explain the purpose of a particular story.
 
-To add a description to a story, use the `<Description>` render fragment parameter within the `<Story>` component in your `.stories.razor` file. The content of the `<Description>` render fragment will be rendered in the "Docs" page, below the story's name.
+To add a description to a story, use the `<Description>` render fragment parameter of the `<Story>` component in your `.stories.razor` file. The content of the `<Description>` render fragment is rendered on the "Docs" page, below the name of the story.
 
 Here's an example of how to add a description to a story:
 
