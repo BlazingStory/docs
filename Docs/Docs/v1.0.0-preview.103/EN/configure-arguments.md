@@ -63,6 +63,23 @@ Then, you will get the result in the following picture.
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/control-type-dropdownlist.png)
 
+### Show A Parameter Without A Control
+
+Starting from v1.0.0-preview.103, you can use `ControlType.None` to show a parameter in the "Controls" panel without letting users edit it. This is the same as `control: false` in Storybook.
+
+```razor
+<Stories TComponent="Button">
+    <ArgType For="_ => _.Content" Control="ControlType.None" />
+    ...
+```
+
+- The parameter stays in the "Controls" panel and in the parameter table of the "Docs" page.
+- The "Controls" panel shows the current value of the parameter as text, with no input UI. A `RenderFragment` value is shown as its markup text. A null or unset value is shown as "-".
+- The value set by the `DefaultValue` parameter of `<ArgType>` or by `<Arg>` of a story is shown as usual.
+- If you give a [custom parameter controller](#provide-your-own-custom-parameter-controller) as the child content of `<ArgType>`, the custom controller is used instead.
+
+To remove a parameter from the "Controls" panel completely, see [Hide A Parameter](#hide-a-parameter).
+
 ## Configure The Initial Value Of The Component Parameter
 
 You can specify the initial value of the component parameter by using the `<Arg>` component inside the `<Arguments>` render fragment parameter of the `<Story>` component like this:
@@ -77,6 +94,29 @@ You can specify the initial value of the component parameter by using the `<Arg>
 ```
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/configure-arguments-arg.png)
+
+## Hide A Parameter
+
+Starting from v1.0.0-preview.103, you can hide a component parameter completely by setting the `Hidden` parameter of `<ArgType>` to `true`. This is the same as `table: { disable: true }` in Storybook.
+
+```razor
+<Stories TComponent="Button">
+    <ArgType For="_ => _.ChildContent" Hidden="true" />
+    ...
+```
+
+- The parameter is removed from both the "Controls" panel and the parameter table of the "Docs" page.
+- The value set by the `DefaultValue` parameter of `<ArgType>` or by `<Arg>` of a story is still passed to the component. A value in the `args` query string of the URL is also passed. So a story can fix the value of a parameter and keep it out of sight. For example, it can hide `ChildContent` when it conflicts with another parameter such as `Content`.
+- `Hidden` changes only what the UI shows. It does not change the API of the component. The [MCP server](./mcp-server-feature) still lists a hidden parameter in the result of the `getComponentParameters` tool.
+
+`Hidden="true"` and `ControlType.None` work differently.
+
+| Setting | Row of the parameter | Control in the "Controls" panel |
+|---|---|---|
+| `Control="ControlType.None"` | Stays in the "Controls" panel and the "Docs" page | None. The current value is shown as text. |
+| `Hidden="true"` | Removed from the "Controls" panel and the "Docs" page | None |
+
+`Hidden` and `Control` are separate settings, so you can set both on the same `<ArgType>`. A custom parameter controller or an addon can read this setting with the read-only `IComponentParameter.Hidden` property.
 
 ## Configure Component Parameters Which Type Is `RenderFragment`
 
