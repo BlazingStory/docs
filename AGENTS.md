@@ -28,7 +28,9 @@ Documentation site for [Blazing Story](https://github.com/jsakamoto/BlazingStory
 - `Docs.IndexGenerator/` — the console app that builds those index files (`BlazingStory.Docs.IndexGenerator.csproj`).
   - `MarkdownChunker` — splits a Markdown file into the chunks that get indexed.
   - `MiniLmEmbedder` — turns a chunk into a 384 dimension vector with the all-MiniLM-L6-v2 ONNX model.
+  - `EmbeddingModel` — downloads the model files into the cache folder and loads them.
   - `.model-cache/` — the downloaded model files, ignored by Git.
+- `Docs.Test/` — the NUnit test project (`BlazingStory.Docs.Test.csproj`). See Tests below.
 - `jsmodules/transformers/` — a standalone esbuild + `dts-bundle-generator` project (own `package.json`, not under `Docs/`) that bundles `@xenova/transformers` into the browser-ready `Docs/wwwroot/lib/transformers/transformers.min.js` and its `Docs/ts/lib/transformers/transformers.min.d.ts`, consumed by `Docs/ts/js/search-embeddings.ts`. Neither of those two files is committed, nor are `dist/` and `node_modules/`: `TransformersBundle.targets` beside that `package.json` is imported by `BlazingStory.Docs.csproj` and builds them, `npm ci` included, whenever they are missing or older than the npm project. That is why the build needs Node.js on the PATH and why the first build after a clone takes a couple of minutes.
 - `.github/workflows/gh-pages.yml` — builds and publishes the site to GitHub Pages on every push to `main` (see Prerendering below).
 - `THIRD-PARTY-NOTICES.txt` (repo root) — linked from `Docs/Layout/SiteFooter.razor` and `README.md`.
@@ -88,7 +90,15 @@ Adding a documentation page that hot-links an image, video, or badge from a new 
 
 - Run locally: `dotnet run --project "Docs/BlazingStory.Docs.csproj"` (dev server at `http://localhost:5030`, per `Properties/launchSettings.json`).
 - Build: `dotnet build "Docs/BlazingStory.Docs.csproj"`. Needs Node.js on the PATH, since the build bundles transformers.js out of `jsmodules/`. The first build after a fresh clone also installs that npm project, builds the bundle, downloads about 23 MB of model files into `Docs.IndexGenerator/.model-cache/`, and builds the search index, which together take a couple of minutes; later builds skip all of it. See the next section before changing any of that.
-- No test suite in this repo.
+- Test: `dotnet test` in the `Docs.Test` folder. Needs Node.js on the PATH and an internet connection.
+
+## Tests
+
+`Docs.Test` uses NUnit with ChainingAssertion and runs on Microsoft.Testing.Platform, which `global.json` turns on for `dotnet test`. `.github/workflows/gh-pages.yml` runs it before the publish step, so a failing test stops the deployment.
+
+- `TokenizerParityTest` checks that the index generator and the browser side split the same text into the same token ids. It compares a list of hand-picked texts and every chunk of the default documentation version. Run it after updating `Microsoft.ML.Tokenizers` or `@xenova/transformers`, or after changing the normalization on either side.
+- The browser side of that test is `Docs.Test/js/tokenize.mjs`, which runs the real `wwwroot/js/search-embeddings.js` and the real transformers.js bundle on Node.js. The `BuildSiteScripts` target of the test project builds those two files through the `CompileTypeScript` target of `BlazingStory.Docs.csproj`, without building the whole app.
+- The vectors are not tested yet. The bundle is built for browsers and cannot run the ONNX model on Node.js, so such a test needs a real browser. Until then, check the vectors by hand after updating `Microsoft.ML.OnnxRuntime`, as Vector search above describes.
 
 ## What the build generates
 

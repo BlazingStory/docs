@@ -25,9 +25,9 @@ export async function initModel(model: string): Promise<void> {
 }
 
 /**
- * Computes a normalized embedding vector for the given text.
+ * Normalizes the given text before it goes to the tokenizer.
  *
- * The text is stripped of every symbol character first, because the two tokenizers disagree about
+ * The text is stripped of every symbol character, because the two tokenizers disagree about
  * them: "Microsoft.ML.Tokenizers", which the build time index generator uses, drops each of them,
  * while the one here keeps each as its own token. Characters such as "<", ">", "=" and "→" are
  * common in this content, so leaving that difference in place would put the search queries in a
@@ -37,11 +37,20 @@ export async function initModel(model: string): Promise<void> {
  * lives in "MarkdownChunker.NormalizeForEmbedding" of the index generator, and the two have to keep
  * doing the same thing.
  *
+ * @param {string} text - The input text to normalize.
+ * @returns {string} The normalized text.
+ */
+export function normalizeForEmbedding(text: string): string {
+    return text.replace(/[\p{S}\p{Pc}]/gu, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Computes a normalized embedding vector for the given text.
+ *
  * @param {string} text - The input text to embed.
  * @returns {Promise<number[]>} A promise that resolves to the embedding vector as an array of numbers.
  */
 export async function embed(text: string): Promise<number[]> {
-    const normalized = text.replace(/[\p{S}\p{Pc}]/gu, ' ').replace(/\s+/g, ' ').trim();
-    const output = await extractor?.(normalized, { pooling: 'mean', normalize: true });
+    const output = await extractor?.(normalizeForEmbedding(text), { pooling: 'mean', normalize: true });
     return Array.from(output?.data ?? []);
 }

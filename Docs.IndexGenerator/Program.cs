@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using BlazingStory.Docs.IndexGenerator;
@@ -11,7 +10,6 @@ using CommandLineSwitchParser;
 // The list of pages to index comes from each version's "sidebar.json", because a page that is not
 // listed there cannot be reached from the site at all.
 
-const string ModelId = "Xenova/all-MiniLM-L6-v2";
 const string Language = "EN";
 
 // Leaves room under the model's 256 token limit for the "{title} > {heading}" prefix of a chunk.
@@ -22,7 +20,7 @@ const int ExcerptLength = 200;
 
 var options = CommandLineSwitch.Parse<CommandLineOptions>(ref args);
 
-var modelDir = Path.GetFullPath(options.Model ?? DefaultModelDir());
+var modelDir = Path.GetFullPath(options.Model ?? EmbeddingModel.DefaultModelDir);
 MiniLmEmbedder? embedder = null;
 
 try
@@ -31,7 +29,7 @@ try
     // goes through the same normalization as every chunk of the index and every search query.
     if (options.Embed is { Length: > 0 } rawTextToEmbed)
     {
-        embedder = await CreateEmbedderAsync(modelDir);
+        embedder = await EmbeddingModel.CreateEmbedderAsync(modelDir);
         var textToEmbed = MarkdownChunker.NormalizeForEmbedding(rawTextToEmbed);
         var vector = embedder.Embed(textToEmbed);
         Console.WriteLine($"Text  : {textToEmbed}");
@@ -107,7 +105,7 @@ try
         return 0;
     }
 
-    embedder = await CreateEmbedderAsync(modelDir);
+    embedder = await EmbeddingModel.CreateEmbedderAsync(modelDir);
 
     var totalChunks = 0;
     foreach (var target in targets)
@@ -128,7 +126,7 @@ try
         var vectors = chunks.Select(chunk => embedder.Embed(chunk.EmbedText)).ToArray();
 
         var index = new SearchIndexFile(
-            Model: ModelId,
+            Model: EmbeddingModel.ModelId,
             Dimensions: MiniLmEmbedder.Dimensions,
             Count: chunks.Count,
             Chunks: [.. chunks.Select(chunk => new SearchChunk(chunk.Slug, chunk.Anchor, chunk.Heading, Excerpt(chunk.Text)))]);
@@ -153,36 +151,6 @@ finally
 {
     embedder?.Dispose();
 }
-
-static async Task<MiniLmEmbedder> CreateEmbedderAsync(string modelDir)
-{
-    // The quantized model file has to be the same one transformers.js v2 loads in the browser,
-    // otherwise the vectors of the two sides do not match and the search results become meaningless.
-    var onnxModelPath = Path.Combine(modelDir, "model_quantized.onnx");
-    var vocabPath = Path.Combine(modelDir, "vocab.txt");
-
-    Directory.CreateDirectory(modelDir);
-    if (!File.Exists(onnxModelPath)) await DownloadFileAsync($"https://huggingface.co/{ModelId}/resolve/main/onnx/model_quantized.onnx", onnxModelPath);
-    if (!File.Exists(vocabPath)) await DownloadFileAsync($"https://huggingface.co/{ModelId}/resolve/main/vocab.txt", vocabPath);
-
-    return new MiniLmEmbedder(onnxModelPath, vocabPath);
-}
-
-static async Task DownloadFileAsync(string url, string destinationPath)
-{
-    Console.WriteLine($"Downloading {url}...");
-    using var client = new HttpClient();
-    using var stream = await client.GetStreamAsync(url);
-    await using var fileStream = new FileStream(destinationPath, FileMode.Create, FileAccess.Write);
-    await stream.CopyToAsync(fileStream);
-}
-
-/// <summary>
-/// Caches the model files under the project folder, so that the same cache is used no matter
-/// where this program is started from, and so that deleting that one folder reclaims the space.
-/// </summary>
-static string DefaultModelDir([CallerFilePath] string sourceFilePath = "")
-    => Path.Combine(Path.GetDirectoryName(sourceFilePath) ?? Directory.GetCurrentDirectory(), ".model-cache");
 
 /// <summary>Walks up from the current directory looking for the content folder of the site.</summary>
 static string FindDefaultDocsDir()
