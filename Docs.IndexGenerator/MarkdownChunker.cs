@@ -41,6 +41,9 @@ public static class MarkdownChunker
     /// <summary>Every character of the Unicode symbol categories (Sm, Sc, Sk and So) and of the connector punctuation category (Pc).</summary>
     private static readonly Regex _Symbols = new(@"[\p{S}\p{Pc}]", RegexOptions.Compiled);
 
+    /// <summary>The combining marks that transformers.js removes. Not <c>\p{Mn}</c>, which would also remove marks that it keeps.</summary>
+    private static readonly Regex _Accents = new(@"[\u0300-\u036f]", RegexOptions.Compiled);
+
     private static readonly MarkdownPipeline _Pipeline = new MarkdownPipelineBuilder()
         .UsePipeTables()
         .UseTaskLists()
@@ -229,7 +232,7 @@ public static class MarkdownChunker
     private static string NormalizeWhitespace(string text) => _Whitespace.Replace(text, " ").Trim();
 
     /// <summary>
-    /// Prepares a text for the embedding model by dropping every symbol character and tidying the
+    /// Prepares a text for the embedding model by dropping every symbol character and accent, and tidying the
     /// white space that leaves behind.
     /// </summary>
     /// <remarks>
@@ -246,11 +249,17 @@ public static class MarkdownChunker
     /// both sides instead.
     /// </para>
     /// <para>
+    /// Accents are removed only here, because transformers.js already does that in its own tokenizer,
+    /// while "Microsoft.ML.Tokenizers" turns a word such as "café" into an unknown token.
+    /// </para>
+    /// <para>
     /// The counterpart of this method lives in "wwwroot/js/search-embeddings.js" of the app, and the
-    /// two have to keep doing the same thing.
+    /// two have to keep doing the same thing, apart from the accents.
     /// </para>
     /// </remarks>
-    public static string NormalizeForEmbedding(string text) => NormalizeWhitespace(_Symbols.Replace(text, " "));
+    public static string NormalizeForEmbedding(string text) => NormalizeWhitespace(RemoveAccents(_Symbols.Replace(text, " ")));
+
+    private static string RemoveAccents(string text) => _Accents.Replace(text.Normalize(NormalizationForm.FormD), "");
 
     private static void AppendBlockText(Block block, StringBuilder builder)
     {
