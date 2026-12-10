@@ -18,7 +18,7 @@ The search box finds pages by meaning, not by keyword. It also runs in the brows
 ## Build Instructions
 
 **Requirements**
-- .NET 11 SDK (currently RC1, so install it with a preview-enabled feed/installer)
+- .NET 11 SDK
 - Node.js
 - An internet connection for the first build
 
@@ -39,6 +39,15 @@ dotnet publish Docs -c Release
 ```
 
 This generates the static site under `Docs/bin/Release/net11.0/publish/wwwroot`.
+
+### Tests
+
+```bash
+cd Docs.Test
+dotnet test
+```
+
+The tests check that the build and the search box in the browser turn the same text into the same tokens and nearly the same vectors. If they don't, search results become meaningless without any error. The tests also need Node.js and an internet connection. The first run downloads a headless Chromium browser for Playwright.
 
 ## License and Third-Party Notices
 
