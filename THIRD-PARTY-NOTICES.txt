@@ -6,8 +6,9 @@ The attached notices are provided for information only.
 1. Prism (https://github.com/PrismJS/prism/)
 2. Markdig (https://github.com/xoofx/markdig)
 3. Infima (https://github.com/facebookincubator/infima)
-4. Transformers.js (https://github.com/xenova/transformers.js)
+4. Transformers.js (https://github.com/huggingface/transformers.js)
 5. all-MiniLM-L6-v2 (https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)
+6. ONNX Runtime (https://github.com/microsoft/onnxruntime)
 
 
 %% License notice for Prism
@@ -93,7 +94,7 @@ SOFTWARE.
 
 %% License notice for Transformers.js
 =========================================
-Loaded from a CDN at runtime (wwwroot/js/search-embeddings.js) to compute the
+Bundled into the site (wwwroot/lib/transformers/transformers.min.js) to compute the
 search query embedding for the client-side semantic search feature.
 
                                  Apache License
@@ -461,3 +462,31 @@ License 2.0.
       of your accepting any such warranty or additional liability.
 
    END OF TERMS AND CONDITIONS
+
+
+%% License notice for ONNX Runtime
+=========================================
+The browser build (onnxruntime-web) is distributed with the site
+(wwwroot/lib/transformers) to run the sentence embedding model.
+
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -43,6 +43,7 @@
   <PropertyGroup>
     <TransformersBundleJs>wwwroot\lib\transformers\transformers.min.js</TransformersBundleJs>
     <TransformersBundleDts>ts\lib\transformers\transformers.min.d.ts</TransformersBundleDts>
+    <TransformersBundleWasm>wwwroot\lib\transformers\ort-wasm-simd-threaded.wasm</TransformersBundleWasm>
   </PropertyGroup>
 
   <Import Project="..\jsmodules\transformers\TransformersBundle.targets" />

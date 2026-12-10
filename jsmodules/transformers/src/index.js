@@ -1,1 +1,1 @@
-export * from '@xenova/transformers';
+export { AutoTokenizer, env, pipeline } from '@huggingface/transformers';

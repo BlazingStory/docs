@@ -492,6 +492,7 @@ Docs/Docs/*/search-index.vec
 
 # transformers.js bundle, generated at build time from the npm project in jsmodules/transformers
 Docs/wwwroot/lib/transformers/transformers.min.js
+Docs/wwwroot/lib/transformers/ort-wasm-simd-threaded.wasm
 Docs/ts/lib/transformers/transformers.min.d.ts
 
 # JavaScript compiled at build time by tsc from the TypeScript under Docs/ts

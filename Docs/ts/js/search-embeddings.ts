@@ -1,7 +1,6 @@
 // Computes the embedding vector of a search text in the browser, with the same model the build
-// time index generator uses. The version of this library and the model file it downloads are a
-// pair: transformers.js v2 loads the quantized ONNX file, which is what the generator embeds with,
-// so upgrading only one of the two silently breaks every search result.
+// time index generator uses. Both sides have to use the same quantized ONNX file and the same
+// tokenization, otherwise every search result silently breaks. "Docs.Test" checks that.
 import { env, type FeatureExtractionPipeline, pipeline } from '../lib/transformers/transformers.min.js';
 
 // Skips the library's default attempt to fetch the model from a same-origin "/models/" path first,
@@ -20,7 +19,11 @@ let extractor: FeatureExtractionPipeline | null = null;
  */
 export async function initModel(model: string): Promise<void> {
     if (!extractor) {
-        extractor = await pipeline('feature-extraction', model);
+        // Loads the ONNX runtime from this site. The default is a CDN, which the Content Security Policy blocks.
+        env.backends.onnx.wasm!.wasmPaths = { wasm: new URL('../lib/transformers/ort-wasm-simd-threaded.wasm', import.meta.url).href };
+
+        // "q8" is "model_quantized.onnx", the file the index generator uses.
+        extractor = await pipeline('feature-extraction', model, { device: 'wasm', dtype: 'q8' });
     }
 }
 

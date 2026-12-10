@@ -22,7 +22,7 @@ public static class EmbeddingModel
     /// <param name="modelDir">The folder where the model files are cached.</param>
     public static async Task<MiniLmEmbedder> CreateEmbedderAsync(string modelDir)
     {
-        // The quantized model file has to be the same one transformers.js v2 loads in the browser,
+        // The quantized model file has to be the same one transformers.js loads in the browser,
         // otherwise the vectors of the two sides do not match and the search results become meaningless.
         var onnxModelPath = Path.Combine(modelDir, "model_quantized.onnx");
         var vocabPath = Path.Combine(modelDir, "vocab.txt");

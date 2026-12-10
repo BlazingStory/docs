@@ -37,6 +37,7 @@ public sealed class MiniLmEmbedder : IDisposable
         {
             LowerCaseBeforeTokenization = true,   // uncased model
             ApplyBasicTokenization = true,
+            RemoveNonSpacingMarks = true,         // removes accents, as transformers.js does
         });
     }
 

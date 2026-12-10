@@ -1,12 +1,13 @@
 ﻿<Project>
 
   <!--
-    Builds the browser bundle of "@xenova/transformers" out of the npm project next to this file.
-    The importing project says where the two files it produces go, and those paths, relative to
+    Builds the browser bundle of "@huggingface/transformers" out of the npm project next to this file.
+    The importing project says where the three files it produces go, and those paths, relative to
     that project, are also what tells the target whether there is anything left to do:
 
       TransformersBundleJs   the ES module the browser loads, a Static Web Asset of the app
       TransformersBundleDts  its declarations, which "tsc" needs to compile the app's TypeScript
+      TransformersBundleWasm the ONNX runtime the bundle loads, also a Static Web Asset of the app
 
     See "What the build generates" in AGENTS.md for the "Restore" hook and the rest.
   -->
@@ -23,7 +24,7 @@
   </ItemGroup>
 
   <Target Name="BuildTransformersBundle" BeforeTargets="Restore;Build"
-          Inputs="@(TransformersBundleInput)" Outputs="$(TransformersBundleJs);$(TransformersBundleDts)">
+          Inputs="@(TransformersBundleInput)" Outputs="$(TransformersBundleJs);$(TransformersBundleDts);$(TransformersBundleWasm)">
 
     <!-- Not only when "node_modules" is missing, because it may be left over from an older package.json. -->
     <Exec Command="npm ci" WorkingDirectory="$(TransformersBundleDir)" />
@@ -31,6 +32,7 @@
 
     <Copy SourceFiles="$(TransformersBundleDir)dist\transformers.min.js" DestinationFiles="$(TransformersBundleJs)" />
     <Copy SourceFiles="$(TransformersBundleDir)dist\transformers.min.d.ts" DestinationFiles="$(TransformersBundleDts)" />
+    <Copy SourceFiles="$(TransformersBundleDir)node_modules\onnxruntime-web\dist\ort-wasm-simd-threaded.wasm" DestinationFiles="$(TransformersBundleWasm)" />
   </Target>
 
 </Project>

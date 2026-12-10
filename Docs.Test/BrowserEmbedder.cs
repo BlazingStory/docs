@@ -60,6 +60,14 @@ public static partial class BrowserEmbedder
         }
 
         var filePath = Path.Combine(Repository.WebRootDir, path.TrimStart('/'));
-        await route.FulfillAsync(File.Exists(filePath) ? new() { Path = filePath } : new() { Status = 404 });
+        if (!File.Exists(filePath))
+        {
+            await route.FulfillAsync(new() { Status = 404 });
+            return;
+        }
+
+        // Playwright does not know the MIME type of ".wasm", and the browser insists on the right one.
+        var contentType = Path.GetExtension(filePath) == ".wasm" ? "application/wasm" : null;
+        await route.FulfillAsync(new() { Path = filePath, ContentType = contentType });
     }
 }
