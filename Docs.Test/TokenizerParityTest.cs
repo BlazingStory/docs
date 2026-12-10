@@ -22,37 +22,13 @@ public class TokenizerParityTest
     [Test]
     public async Task HandPickedTexts_AreTokenizedEqually_Test()
     {
-        await this.AssertTokenizedEquallyAsync([
-            "How do I add a custom addon?",
-            "HTML and CSS in UPPER CASE",
-            "it's a \"quoted\" text, isn't it? (yes; really!)",
-            "v1.0.0-preview.103",
-            "dotnet new install BlazingStory.ProjectTemplates::1.0.0",
-            "https://github.com/jsakamoto/BlazingStory#readme",
-            "my_component and __init__",
-            "<Story Name=\"Default\"> a => b + c | d ~ e ^ f `g` $h",
-            "Settings → Theme © 2026 ™ 100€",
-            "“curly quotes” ‘single’ em—dash en–dash ellipsis…",
-            "line one\r\nline two\n\n\tindented no-break space",
-            "café naïve Ångström",
-            "日本語のドキュメント、コンポーネントを追加する",
-            "Enjoy it 😀 🚀",
-            "Pneumonoultramicroscopicsilicovolcanoconiosis",
-            "",
-        ]);
+        await this.AssertTokenizedEquallyAsync(SampleTexts.HandPicked);
     }
 
     [Test]
     public async Task EveryChunkOfDefaultVersion_IsTokenizedEqually_Test()
     {
-        var pages = await Repository.ReadDefaultVersionPagesAsync();
-        var texts = pages
-            .SelectMany(page => MarkdownChunker.Split(page.Slug, page.Markdown, this._embedder.CountTokens))
-            .Select(chunk => chunk.EmbedText)
-            .ToArray();
-        texts.Any().IsTrue();
-
-        await this.AssertTokenizedEquallyAsync(texts);
+        await this.AssertTokenizedEquallyAsync(await SampleTexts.GetDefaultVersionChunksAsync(this._embedder));
     }
 
     private async Task AssertTokenizedEquallyAsync(IReadOnlyList<string> texts)
