@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <base href="/docs/"/>
+    <link href="_framework/dotnet.fi343888yb.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-OZIirXfUyP24eZqhYNVI3QUiOAWotDvugYZ/UPwh2Hs="/>
+    <link rel="icon" href="img/favicon.ico"/>
+    <meta name="description" content="The clone of &quot;Storybook&quot; for Blazor, a frontend workshop for building UI components and pages in isolation."/>
+    <meta property="og:image" content="img/social-preview.png"/>
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'none';
+      base-uri 'self';
+      script-src 'self' 'wasm-unsafe-eval' 'sha256-nuQdd5l7S9YeXlL3De+j92P2+uwW7t3gP/zcXkAyKvk=';
+      style-src 'self';
+      img-src 'self' https://raw.githubusercontent.com https://img.shields.io;
+      media-src 'self' https://github.com https://github-production-user-asset-6210df.s3.amazonaws.com;
+      connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co;
+      worker-src 'self';
+      object-src 'none';
+      form-action 'self';
+      upgrade-insecure-requests;"/>
+    <script src="js/theme-initializer.js"></script>
+    <link rel="stylesheet" href="css/app.css"/>
+    <link rel="stylesheet" href="css/markdown.css"/>
+    <link rel="stylesheet" href="css/code-theme.css"/>
+    <script type="importmap">{
+  "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.fi343888yb.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.bqpibegmrl.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/dotnet.fi343888yb.js": "sha256-OZIirXfUyP24eZqhYNVI3QUiOAWotDvugYZ/UPwh2Hs=",
+    "./_framework/dotnet.js": "sha256-OZIirXfUyP24eZqhYNVI3QUiOAWotDvugYZ/UPwh2Hs=",
+    "./_framework/dotnet.native.bqpibegmrl.js": "sha256-w7UVMRbdL88irNLOUPFF/MfsKNQVTKM4NpJmEih31Pc=",
+    "./_framework/dotnet.native.js": "sha256-w7UVMRbdL88irNLOUPFF/MfsKNQVTKM4NpJmEih31Pc=",
+    "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
+    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
+  }
+}</script>
+  
+<!-- %%-PRERENDERING-HEADOUTLET-BEGIN-%% -->
+<title>Configure Arguments | Blazing Story</title><link rel="preload" as="fetch" crossorigin href="Docs/versions.json?v=91e48f28" />
+        <link rel="preload" as="fetch" crossorigin href="Docs/v1.0.0-preview.103/sidebar.json?v=91e48f28" />
+        <link rel="preload" as="fetch" crossorigin href="Docs/v1.0.0-preview.103/EN/configure-arguments.md?v=91e48f28" />
+<!-- %%-PRERENDERING-HEADOUTLET-END-%% -->
+</head>
+
+  <body>
+    <div id="app">
+<!-- %%-PRERENDERING-BEGIN-%% -->
+<header class="navbar"><div class="navbar-inner"><button type="button" class="navbar-hamburger" aria-label="Toggle the navigation menu"><svg width="24" height="24" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h22M4 15h22M4 23h22"></path></svg></button>
+
+        <a class="navbar-brand" href="./"><img src="img/logo.svg" alt="Blazing Story Logo" width="32" height="32">
+            <b>Blazing Story</b></a>
+
+        <div class="navbar-items"><div class="search-box search-box-loading"><input type="search" class="search-box-input" placeholder="Search docs" aria-label="Search the documentation" aria-keyshortcuts="Control&#x2B;K Meta&#x2B;K /" autocomplete="off" value="" disabled /><span class="search-box-spinner" aria-hidden="true"></span></div>
+            <div class="version-selector"><button type="button" class="version-selector-button">Current Version
+        <span class="version-selector-caret" aria-hidden="true"></span></button><ul class="version-selector-menu "><li><a class="version-selector-item active" href="configure-arguments" __internal_preventDefault_onclick>Current Version</a></li><li><a class="version-selector-item " href="v1.0.0-preview.100/configure-arguments" __internal_preventDefault_onclick>1.0.0-preview.100 ~ 102</a></li><li><a class="version-selector-item " href="v1.0.0-preview.95/configure-arguments" __internal_preventDefault_onclick>1.0.0-preview.95 ~ 99</a></li><li><a class="version-selector-item " href="v1.0.0-preview.89/configure-arguments" __internal_preventDefault_onclick>1.0.0-preview.89 ~ 94</a></li><li><a class="version-selector-item " href="v1.0.0-preview.87/configure-arguments" __internal_preventDefault_onclick>1.0.0-preview.87 ~ 88</a></li><li><a class="version-selector-item " href="v1.0.0-preview.83/configure-arguments" __internal_preventDefault_onclick>1.0.0-preview.83 ~ 86</a></li><li><a class="version-selector-item " href="v1.0.0-preview.81/configure-arguments" __internal_preventDefault_onclick>1.0.0-preview.81 ~ 82</a></li><li><a class="version-selector-item " href="v1.0.0-preview.68/configure-arguments" __internal_preventDefault_onclick>1.0.0-preview.68 ~ 80</a></li><li><a class="version-selector-item " href="v1.0.0-preview.67/configure-arguments" __internal_preventDefault_onclick>1.0.0-preview.67 or before</a></li></ul></div>
+            <a class="navbar-link" href="https://github.com/jsakamoto/BlazingStory" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <button type="button" class="theme-toggle" title="Switch between dark and light mode" aria-label="Switch between dark and light mode"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"></path></svg></button></div></div></header>
+
+<main class="site-main"><div class="doc-layout"><nav class="doc-sidebar "><div class="sidebar-section"><div class="sidebar-section-title">&#x1F4D6; Introduction</div>
+            <ul class="sidebar-items"><li><a class="sidebar-item " href="overview">Overview</a></li><li><a class="sidebar-item " href="getting-started">Getting Started</a></li><li><a class="sidebar-item " href="structure-of-stories">Structure Of &quot;stories&quot;</a></li></ul></div><div class="sidebar-section"><div class="sidebar-section-title">&#x1F4DA; Documentation</div>
+            <ul class="sidebar-items"><li><a class="sidebar-item " href="enhancing-documentation">Enhancing Documentation</a></li><li><a class="sidebar-item " href="custom-pages-and-markdown">Custom Pages &amp; Markdown</a></li></ul></div><div class="sidebar-section"><div class="sidebar-section-title">&#x2699;&#xFE0F; Configuration</div>
+            <ul class="sidebar-items"><li><a class="sidebar-item " href="configure-layouts">Configure Layouts</a></li><li><a class="sidebar-item active" href="configure-arguments">Configure Arguments</a></li><li><a class="sidebar-item " href="sorting-navigation-tree-items">Sorting Navigation Tree Items</a></li><li><a class="sidebar-item " href="configure-pathbase">Configure Path Base</a></li><li><a class="sidebar-item " href="include-custom-css-and-js">Include Custom CSS And JS</a></li></ul></div><div class="sidebar-section"><div class="sidebar-section-title">&#x1F3A8; Appearance</div>
+            <ul class="sidebar-items"><li><a class="sidebar-item " href="prefers-color-scheme">Prefers Color Scheme</a></li><li><a class="sidebar-item " href="customize-title-and-brand-logo">Customize Title And Logo</a></li></ul></div><div class="sidebar-section"><div class="sidebar-section-title">&#x1F9E9; Addons</div>
+            <ul class="sidebar-items"><li><a class="sidebar-item " href="addons/overview">Overview</a></li><li><a class="sidebar-item " href="addons/creating-addons">Creating Custom Addons</a></li></ul></div><div class="sidebar-section"><div class="sidebar-section-title">&#x1F9EA; Testing</div>
+            <ul class="sidebar-items"><li><a class="sidebar-item " href="visual-regression-testing">Visual Regression Testing</a></li></ul></div><div class="sidebar-section"><div class="sidebar-section-title">&#x1F916; AI Integration</div>
+            <ul class="sidebar-items"><li><a class="sidebar-item " href="mcp-server-feature">MCP Server Feature</a></li><li><a class="sidebar-item " href="agent-skills">Agent Skills</a></li></ul></div><div class="sidebar-section"><div class="sidebar-section-title">&#x1F6E0;&#xFE0F; Development</div>
+            <ul class="sidebar-items"><li><a class="sidebar-item " href="javascript-api">JavaScript API</a></li><li><a class="sidebar-item " href="hot-reloading">Hot Reloading [Preview]</a></li></ul></div><div class="sidebar-section"><div class="sidebar-section-title">&#x2139;&#xFE0F; General Info</div>
+            <ul class="sidebar-items"><li><a class="sidebar-item " href="disclaimer">&#x1F647; Disclaimer</a></li><li><a class="sidebar-item " href="faq">FAQ</a></li><li><a class="sidebar-item " href="release-notes">Release Notes</a></li><li><a class="sidebar-item " href="license-and-3rd-party-notice">License &amp; 3rd Party Notice</a></li></ul></div></nav>
+
+        <div class="doc-body"><nav class="breadcrumbs" aria-label="Breadcrumbs"><ol><li><a class="breadcrumb-home" href="./" aria-label="Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z"></path></svg></a></li><li><span class="breadcrumb-item">&#x2699;&#xFE0F; Configuration</span></li><li><span class="breadcrumb-item active">Configure Arguments</span></li></ol></nav>
+                <article class="markdown"><h1 id="configure-arguments">Configure Arguments</h1>
+<p>The values passed to the parameters of the component in a story are called &quot;arguments&quot;. Users can change them at runtime in the &quot;Controls&quot; panel. This page explains which controls the &quot;Controls&quot; panel shows, and how a story can configure them and the initial values of the arguments.</p>
+<h2 id="built-in-controls">Built-in Controls</h2>
+<p>The &quot;Controls&quot; panel chooses a control for each component parameter by the type of the parameter.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter type</th>
+<th>Control in the &quot;Controls&quot; panel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string</code></td>
+<td>A text area (a color picker with <code>ControlType.Color</code>)</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>A toggle button</td>
+</tr>
+<tr>
+<td><code>enum</code> types</td>
+<td>A radio button group (a dropdown list with <code>ControlType.Select</code>)</td>
+</tr>
+<tr>
+<td>Numeric types, such as <code>int</code> and <code>double</code></td>
+<td>A number input</td>
+</tr>
+<tr>
+<td><code>DateOnly</code></td>
+<td>A date input (year, month, and day)</td>
+</tr>
+<tr>
+<td><code>TimeOnly</code></td>
+<td>A time input, including seconds</td>
+</tr>
+<tr>
+<td><code>DateTime</code></td>
+<td>A date and time input, including seconds</td>
+</tr>
+<tr>
+<td><code>DateTimeOffset</code></td>
+<td>A date and time input, including seconds</td>
+</tr>
+<tr>
+<td>Arrays and lists, such as <code>string[]</code> and <code>List&lt;int&gt;</code></td>
+<td>A list of items, with buttons to add and remove an item</td>
+</tr>
+<tr>
+<td><code>RenderFragment</code></td>
+<td>A text area (see <a href="configure-arguments#configure-component-parameters-of-the-renderfragment-type">below</a>)</td>
+</tr>
+<tr>
+<td>Any other type</td>
+<td>No control. The panel shows only the current value as text.</td>
+</tr>
+</tbody>
+</table>
+<p>For the nullable forms of <code>bool</code>, the numeric types, and the date and time types (such as <code>int?</code> and <code>DateOnly?</code>), the panel also shows a radio button that sets the value to <code>null</code>. When a parameter of these types or an array parameter has no value yet, the panel shows a button such as &quot;Set number&quot; instead of the control. Click it to give the parameter a value.</p>
+<p>If none of these controls fits a parameter, you can <a href="configure-arguments#provide-your-own-custom-parameter-controller">provide your own custom parameter controller</a>.</p>
+<h3 id="date-and-time-controls">Date And Time Controls</h3>
+<p>Starting from v1.0.0-preview.102, the &quot;Controls&quot; panel has controls for the <code>DateOnly</code>, <code>TimeOnly</code>, <code>DateTime</code>, and <code>DateTimeOffset</code> types. They use the date and time inputs of the browser.</p>
+<ul>
+<li>The &quot;Set value&quot; button of these types sets the current date and time.</li>
+<li>The input for <code>DateTimeOffset</code> has no time zone. So the panel keeps the offset of the current value. If there is no current value, the offset is zero.</li>
+<li>The &quot;Show code&quot; view of a &quot;Docs&quot; page shows these arguments as C# expressions, such as <code>new DateOnly(2026, 6, 4)</code>.</li>
+</ul>
+<p>A story can set the initial value with <code>&lt;Arg&gt;</code> (see <a href="configure-arguments#configure-the-initial-value-of-the-component-parameter">Configure The Initial Value Of The Component Parameter</a>), like this.</p>
+<div class="code-block"><pre class="language-cshtml"><code class="language-cshtml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Arg</span> <span class="token attr-name">For</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>_ => _.DateOnlyValue<span class="token punctuation">"</span></span> <span class="token attr-name">Value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>new DateOnly(2026, 6, 4)<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span></code></pre>
+</div>
+<h2 id="configure-the-control-type">Configure The Control Type</h2>
+<p>You can change the control of a component parameter with the <code>&lt;ArgType&gt;</code> component inside the <code>&lt;Stories&gt;</code> component. The <code>For</code> lambda expression parameter of the <code>&lt;ArgType&gt;</code> component specifies the target parameter. The <code>Control</code> parameter of the <code>&lt;ArgType&gt;</code> component specifies the type of the control that the &quot;Controls&quot; panel uses for it.</p>
+<p>For example, apply the <code>ControlType.Color</code> control type to the <code>BackgroundColor</code> parameter like this.</p>
+<div class="code-block"><pre class="language-cshtml"><code class="language-cshtml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Stories</span> <span class="token attr-name">TComponent</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Button<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ArgType</span> <span class="token attr-name">For</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>_ => _.BackgroundColor<span class="token punctuation">"</span></span> <span class="token attr-name">Control</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>ControlType.Color<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    ...</code></pre>
+</div>
+<p>Then you can specify the background color of the component with the color picker, like in the following picture.</p>
+<p><img src="https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/control-type-colorpicker.png" alt="" /></p>
+<p>For another example, the following code makes the &quot;Controls&quot; panel use a dropdown list, instead of a radio button group, to choose a value of an <code>enum</code> type.</p>
+<div class="code-block"><pre class="language-cshtml"><code class="language-cshtml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Stories</span> <span class="token attr-name">TComponent</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Button<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    ....
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ArgType</span> <span class="token attr-name">For</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>_ => _.Size<span class="token punctuation">"</span></span> <span class="token attr-name">Control</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>ControlType.Select<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    ...</code></pre>
+</div>
+<p>Then you will get the result in the following picture.</p>
+<p><img src="https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/control-type-dropdownlist.png" alt="" /></p>
+<h3 id="show-a-parameter-without-a-control">Show A Parameter Without A Control</h3>
+<p>Starting from v1.0.0-preview.103, you can use <code>ControlType.None</code> to show a parameter in the &quot;Controls&quot; panel without letting users edit it. This is the same as <code>control: false</code> in Storybook.</p>
+<div class="code-block"><pre class="language-cshtml"><code class="language-cshtml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Stories</span> <span class="token attr-name">TComponent</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Button<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ArgType</span> <span class="token attr-name">For</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>_ => _.Content<span class="token punctuation">"</span></span> <span class="token attr-name">Control</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>ControlType.None<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    ...</code></pre>
+</div>
+<ul>
+<li>The parameter stays in the &quot;Controls&quot; panel and in the parameter table of the &quot;Docs&quot; page.</li>
+<li>The &quot;Controls&quot; panel shows the current value of the parameter as text, with no input UI. A <code>RenderFragment</code> value is shown as its markup text. A null or unset value is shown as &quot;-&quot;.</li>
+<li>The value set by the <code>DefaultValue</code> parameter of <code>&lt;ArgType&gt;</code> or by <code>&lt;Arg&gt;</code> of a story is shown as usual.</li>
+<li>If you give a <a href="configure-arguments#provide-your-own-custom-parameter-controller">custom parameter controller</a> as the child content of <code>&lt;ArgType&gt;</code>, the custom controller is used instead.</li>
+</ul>
+<p>To remove a parameter from the &quot;Controls&quot; panel completely, see <a href="configure-arguments#hide-a-parameter">Hide A Parameter</a>.</p>
+<h2 id="configure-the-initial-value-of-the-component-parameter">Configure The Initial Value Of The Component Parameter</h2>
+<p>You can specify the initial value of a component parameter with the <code>&lt;Arg&gt;</code> component inside the <code>&lt;Arguments&gt;</code> render fragment parameter of the <code>&lt;Story&gt;</code> component, like this.</p>
+<div class="code-block"><pre class="language-cshtml"><code class="language-cshtml">    ...
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Story</span> <span class="token attr-name">Name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Secondary<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Arguments</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Arg</span> <span class="token attr-name">For</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>_ => _.Primary<span class="token punctuation">"</span></span> <span class="token attr-name">Value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>false<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>Arguments</span><span class="token punctuation">></span></span>
+        ...</code></pre>
+</div>
+<p><img src="https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/configure-arguments-arg.png" alt="" /></p>
+<h2 id="hide-a-parameter">Hide A Parameter</h2>
+<p>Starting from v1.0.0-preview.103, you can hide a component parameter completely by setting the <code>Hidden</code> parameter of <code>&lt;ArgType&gt;</code> to <code>true</code>. This is the same as <code>table: { disable: true }</code> in Storybook.</p>
+<div class="code-block"><pre class="language-cshtml"><code class="language-cshtml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Stories</span> <span class="token attr-name">TComponent</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Button<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ArgType</span> <span class="token attr-name">For</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>_ => _.ChildContent<span class="token punctuation">"</span></span> <span class="token attr-name">Hidden</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>true<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+    ...</code></pre>
+</div>
+<ul>
+<li>The parameter is removed from both the &quot;Controls&quot; panel and the parameter table of the &quot;Docs&quot; page.</li>
+<li>The value set by the <code>DefaultValue</code> parameter of <code>&lt;ArgType&gt;</code> or by <code>&lt;Arg&gt;</code> of a story is still passed to the component. A value in the <code>args</code> query string of the URL is also passed. So a story can fix the value of a parameter and keep it out of sight. For example, it can hide <code>ChildContent</code> when it conflicts with another parameter such as <code>Content</code>.</li>
+<li><code>Hidden</code> changes only what the UI shows. It does not change the API of the component. The <a href="mcp-server-feature">MCP server</a> still lists a hidden parameter in the result of the <code>getComponentParameters</code> tool.</li>
+</ul>
+<p><code>Hidden=&quot;true&quot;</code> and <code>ControlType.None</code> work differently.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Row of the parameter</th>
+<th>Control in the &quot;Controls&quot; panel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Control=&quot;ControlType.None&quot;</code></td>
+<td>Stays in the &quot;Controls&quot; panel and the &quot;Docs&quot; page</td>
+<td>None. The current value is shown as text.</td>
+</tr>
+<tr>
+<td><code>Hidden=&quot;true&quot;</code></td>
+<td>Removed from the &quot;Controls&quot; panel and the &quot;Docs&quot; page</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<p><code>Hidden</code> and <code>Control</code> are separate settings, so you can set both on the same <code>&lt;ArgType&gt;</code>. A custom parameter controller or an addon can read this setting with the read-only <code>IComponentParameter.Hidden</code> property.</p>
+<h2 id="configure-component-parameters-of-the-renderfragment-type">Configure Component Parameters Of The <code>RenderFragment</code> Type</h2>
+<p>The &quot;Controls&quot; panel supports parameters of the <code>RenderFragment</code> type. For example, if a component has a <code>RenderFragment ChildContent</code> parameter, users can set text to that parameter from the &quot;Controls&quot; panel at runtime.</p>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>Currently, the &quot;Controls&quot; panel can set only text to a <code>RenderFragment</code> parameter. It cannot set a fragment that contains other components or HTML tags. This is a limitation of Blazing Story.</p>
+</div>
+<p>However, if you write the child content inside the component's markup in the <code>&lt;Template&gt;</code>, users cannot set text to that parameter from the &quot;Controls&quot; panel, because the markup already sets the <code>ChildContent</code> parameter.</p>
+<div class="code-block"><pre class="language-cshtml"><code class="language-cshtml">    ...
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Story</span> <span class="token attr-name">Name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Default<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Template</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>MyButton</span> <span class="token attr-name">@attributes</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>context.Args<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+                <span class="token comment">&lt;!-- ❌ DON'T DO THIS! --></span>
+                Click me
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>MyButton</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>Template</span><span class="token punctuation">></span></span>
+        ...</code></pre>
+</div>
+<p>Instead, you should set the <code>ChildContent</code> parameter through the <code>&lt;Arguments&gt;</code> render fragment parameter of the <code>&lt;Story&gt;</code> component, like below.</p>
+<div class="code-block"><pre class="language-cshtml"><code class="language-cshtml">    <span class="token comment">&lt;!-- 👍 DO THIS! --></span>
+    ...
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Story</span> <span class="token attr-name">Name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Default<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Arguments</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Arg</span> <span class="token attr-name">For</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>_ => _.ChildContent<span class="token punctuation">"</span></span> <span class="token attr-name">Value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>_childContent<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>Arguments</span><span class="token punctuation">></span></span>
+
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Template</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>MyButton</span> <span class="token attr-name">@attributes</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>context.Args<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>MyButton</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>Template</span><span class="token punctuation">></span></span>
+        ...
+<span class="token block"><span class="token keyword">@code</span>
+<span class="token csharp language-csharp"><span class="token punctuation">{</span>
+    <span class="token class-name">RenderFragment</span> _childContent <span class="token operator">=</span> <span class="token html"><span class="token delegate-operator operator">@</span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>text</span><span class="token punctuation">></span></span>Click me<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>text</span><span class="token punctuation">></span></span></span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></span></span></code></pre>
+</div>
+<h2 id="provide-your-own-custom-parameter-controller">Provide Your Own Custom Parameter Controller</h2>
+<p>Starting from v1.0.0-preview.87, when none of the built-in controls is a good fit for a particular parameter, you can supply <strong>your own component</strong> to act as that parameter's controller UI in the &quot;Controls&quot; panel. For example, you may have an <code>enum</code> type decorated with the <code>[Flags]</code> attribute that you want to edit with a set of checkboxes, or a parameter that needs a domain-specific editing experience that no <code>ControlType</code> value provides.</p>
+<p>To use a custom controller, supply your component as the child content of the <code>&lt;ArgType&gt;</code> component, instead of specifying its <code>Control</code> parameter:</p>
+<div class="code-block"><pre class="language-cshtml"><code class="language-cshtml"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Stories</span> <span class="token attr-name">TComponent</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Demo1Comp<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ArgType</span> <span class="token attr-name">For</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>_ => _.TestEnum<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Demo1Controller</span> <span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ArgType</span><span class="token punctuation">></span></span>
+    ...</code></pre>
+</div>
+<h3 id="implementing-the-custom-controller-component">Implementing The Custom Controller Component</h3>
+<p>To make a component work as a parameter controller, derive it from the <code>ParameterControllerBase</code> class (which lives in the <code>BlazingStory.Addons.BuiltIns</code> assembly):</p>
+<div class="code-block"><pre class="language-cshtml"><code class="language-cshtml"><span class="token directive"><span class="token keyword">@using</span> <span class="token csharp language-csharp">BlazingStory<span class="token punctuation">.</span>Addons<span class="token punctuation">.</span>BuiltIns<span class="token punctuation">.</span>Panel<span class="token punctuation">.</span>Controls<span class="token punctuation">.</span>ParameterControllers<span class="token punctuation">.</span>Controllers<span class="token punctuation">;</span></span></span>
+<span class="token directive"><span class="token keyword">@inherits</span> <span class="token csharp language-csharp">ParameterControllerBase</span></span></code></pre>
+</div>
+<p>Deriving from <code>ParameterControllerBase</code> gives your component two things:</p>
+<ul>
+<li>The <code>this.Context</code> property (a <code>ParameterControllerContext</code>), through which you <strong>read</strong> the current parameter value and access its metadata.</li>
+<li>The <code>this.OnInputAsync(object? value)</code> method, which you call to <strong>write</strong> a new value back to the parameter when the user edits it through your UI.</li>
+</ul>
+<p>The <code>ParameterControllerContext</code> exposes the following members:</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Value</code> (<code>object?</code>)</td>
+<td>The current value of the parameter. Cast it to the parameter's actual type to read it.</td>
+</tr>
+<tr>
+<td><code>Parameter</code> (<code>IComponentParameter</code>)</td>
+<td>The metadata of the parameter this controller is bound to.</td>
+</tr>
+<tr>
+<td><code>Key</code> (<code>string</code>)</td>
+<td>A unique key that identifies this controller instance (useful for element <code>id</code> and <code>name</code> attributes).</td>
+</tr>
+<tr>
+<td><code>OnInput</code> (<code>EventCallback</code>)</td>
+<td>The callback invoked when the value changes. You normally don't use it directly. Call <code>OnInputAsync(...)</code> instead.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="example">Example</h3>
+<p>The following controller renders one checkbox per flag of a <code>[Flags]</code> enum. It reads the current value from <code>this.Context.Value</code>, and writes the updated value back via <code>this.OnInputAsync(...)</code>:</p>
+<div class="code-block"><pre class="language-cshtml"><code class="language-cshtml"><span class="token directive"><span class="token keyword">@using</span> <span class="token csharp language-csharp">BlazingStory<span class="token punctuation">.</span>Addons<span class="token punctuation">.</span>BuiltIns<span class="token punctuation">.</span>Panel<span class="token punctuation">.</span>Controls<span class="token punctuation">.</span>ParameterControllers<span class="token punctuation">.</span>Controllers<span class="token punctuation">;</span></span></span>
+<span class="token directive"><span class="token keyword">@inherits</span> <span class="token csharp language-csharp">ParameterControllerBase</span></span>
+
+<span class="token block"><span class="token keyword">@foreach</span> <span class="token csharp language-csharp"><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">var</span></span> name <span class="token keyword">in</span> <span class="token keyword">this</span><span class="token punctuation">.</span>_EnumNames<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name"><span class="token keyword">var</span></span> isChecked <span class="token operator">=</span> <span class="token function">GetValue</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">HasFlag</span><span class="token punctuation">(</span>Enum<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">Parse</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>Demo1Enum1<span class="token punctuation">></span></span></span><span class="token punctuation">(</span>name<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>checkbox<span class="token punctuation">"</span></span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value variable"><span class="token keyword">@</span><span class="token csharp language-csharp">name</span></span><span class="token punctuation">"</span></span> <span class="token attr-name">checked</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value variable"><span class="token keyword">@</span><span class="token csharp language-csharp">isChecked</span></span><span class="token punctuation">"</span></span>
+                   <span class="token attr-name">@onchange</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value variable"><span class="token keyword">@</span><span class="token csharp language-csharp"><span class="token punctuation">(</span>arg <span class="token operator">=></span> <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">OnChange</span><span class="token punctuation">(</span>name<span class="token punctuation">,</span> arg<span class="token punctuation">)</span><span class="token punctuation">)</span></span></span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>span</span><span class="token punctuation">></span></span><span class="token value variable"><span class="token keyword">@</span><span class="token csharp language-csharp">name</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>span</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span></span>
+<span class="token punctuation">}</span></span></span>
+
+<span class="token block"><span class="token keyword">@code</span>
+<span class="token csharp language-csharp"><span class="token punctuation">{</span>
+    <span class="token comment">// The list of selectable flag values (excluding "None").</span>
+    <span class="token keyword">private</span> <span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> _EnumNames <span class="token operator">=</span> Array<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">Empty</span><span class="token generic class-name"><span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">protected</span> <span class="token keyword">override</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">OnInitialized</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>_EnumNames <span class="token operator">=</span> Enum<span class="token punctuation">.</span><span class="token function">GetNames</span><span class="token punctuation">(</span><span class="token keyword">typeof</span><span class="token punctuation">(</span><span class="token type-expression class-name">Demo1Enum1</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Skip</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">ToArray</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// Read the current parameter value through this.Context.</span>
+    <span class="token keyword">private</span> <span class="token return-type class-name">Demo1Enum1</span> <span class="token function">GetValue</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token operator">=></span> <span class="token keyword">this</span><span class="token punctuation">.</span>Context<span class="token punctuation">.</span>Value <span class="token operator">==</span> <span class="token keyword">null</span> <span class="token punctuation">?</span> Demo1Enum1<span class="token punctuation">.</span>None <span class="token punctuation">:</span> <span class="token punctuation">(</span>Demo1Enum1<span class="token punctuation">)</span><span class="token keyword">this</span><span class="token punctuation">.</span>Context<span class="token punctuation">.</span>Value<span class="token punctuation">;</span>
+
+    <span class="token keyword">private</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task</span> <span class="token function">OnChange</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> name<span class="token punctuation">,</span> <span class="token class-name">ChangeEventArgs</span> arg<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name"><span class="token keyword">var</span></span> <span class="token keyword">value</span> <span class="token operator">=</span> <span class="token function">GetValue</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token class-name"><span class="token keyword">var</span></span> flag <span class="token operator">=</span> Enum<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">Parse</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>Demo1Enum1<span class="token punctuation">></span></span></span><span class="token punctuation">(</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">bool</span><span class="token punctuation">.</span><span class="token function">TryParse</span><span class="token punctuation">(</span>arg<span class="token punctuation">.</span>Value<span class="token punctuation">?.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token keyword">out</span> <span class="token class-name"><span class="token keyword">var</span></span> isChecked<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token comment">// Set or clear the flag based on the checkbox state.</span>
+            <span class="token keyword">value</span> <span class="token operator">=</span> isChecked <span class="token punctuation">?</span> <span class="token punctuation">(</span><span class="token keyword">value</span> <span class="token operator">|</span> flag<span class="token punctuation">)</span> <span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token keyword">value</span> <span class="token operator">&amp;</span> <span class="token operator">~</span>flag<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+            <span class="token comment">// Write the updated value back to the parameter.</span>
+            <span class="token keyword">await</span> <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">OnInputAsync</span><span class="token punctuation">(</span><span class="token keyword">value</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></span></span></code></pre>
+</div>
+<p>With this in place, the &quot;Controls&quot; panel uses your component to edit the parameter. Everything else, such as the story rendering and the initial value, keeps working as before.</p>
+<p>Starting from v1.0.0-preview.103, an exception in your controller stops only its own row of the &quot;Controls&quot; panel. The row shows &quot;This control stopped because of an error.&quot;, and the other rows keep working. The stopped row tries again when the value of its parameter changes.</p>
+<h3 id="reference-implementation">Reference Implementation</h3>
+<p>For a complete, working example, see the user-defined controller story in the Blazing Story repository:<br />
+<a href="https://github.com/jsakamoto/BlazingStory/tree/main/Tests/Fixtures/UserControllerStory1" target="_blank" rel="noopener noreferrer">BlazingStory/Tests/Fixtures/UserControllerStory1</a></p>
+</article>
+                <nav class="doc-pagination" aria-label="Documentation pages"><a class="doc-pagination-link previous" href="configure-layouts"><span class="doc-pagination-label">Previous</span>
+                <span class="doc-pagination-title">Configure Layouts</span></a><a class="doc-pagination-link next" href="sorting-navigation-tree-items"><span class="doc-pagination-label">Next</span>
+                <span class="doc-pagination-title">Sorting Navigation Tree Items</span></a></nav></div>
+
+        <nav class="doc-toc"><div class="doc-toc-title">On this page</div>
+        <ul><li class="toc-level-2"><a href="configure-arguments#built-in-controls">Built-in Controls</a></li><li class="toc-level-3"><a href="configure-arguments#date-and-time-controls">Date And Time Controls</a></li><li class="toc-level-2"><a href="configure-arguments#configure-the-control-type">Configure The Control Type</a></li><li class="toc-level-3"><a href="configure-arguments#show-a-parameter-without-a-control">Show A Parameter Without A Control</a></li><li class="toc-level-2"><a href="configure-arguments#configure-the-initial-value-of-the-component-parameter">Configure The Initial Value Of The Component Parameter</a></li><li class="toc-level-2"><a href="configure-arguments#hide-a-parameter">Hide A Parameter</a></li><li class="toc-level-2"><a href="configure-arguments#configure-component-parameters-of-the-renderfragment-type">Configure Component Parameters Of The RenderFragment Type</a></li><li class="toc-level-2"><a href="configure-arguments#provide-your-own-custom-parameter-controller">Provide Your Own Custom Parameter Controller</a></li><li class="toc-level-3"><a href="configure-arguments#implementing-the-custom-controller-component">Implementing The Custom Controller Component</a></li><li class="toc-level-3"><a href="configure-arguments#example">Example</a></li><li class="toc-level-3"><a href="configure-arguments#reference-implementation">Reference Implementation</a></li></ul></nav></div></main>
+
+<footer class="site-footer"><div class="site-footer-copyright"><span>Copyright &#xA9; 2026 @jsakamoto.</span>
+        <span>
+            Built with Blazor (.NET 11.0.1 / X64)
+        </span></div>
+    <div class="site-footer-links"><a href="https://github.com/BlazingStory/docs/blob/main/THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">Third-Party Notices</a></div></footer>
+        <blazor-focus-on-navigate selector="h1"></blazor-focus-on-navigate>
+<!-- %%-PRERENDERING-END-%% -->
+</div>
+
+    <div id="blazor-error-ui">
+      An unhandled error has occurred.
+      <a href="." class="reload">Reload</a>
+      <span class="dismiss">🗙</span>
+    </div>
+
+    <script src="_framework/blazor.webassembly.js" autostart="false"></script>
+    <script src="brotliloader.min.js" type="module"></script>
+  
+
+</body></html>
