@@ -1,6 +1,6 @@
 # Addons Overview
 
-## What is an Addon?
+## What Is An Addon?
 
 Blazing Story supports an **addon mechanism** that lets you extend the UI with your own custom components. You can add items to the toolbar, add tabs to the addon panel below the canvas, or place additional Blazor components alongside the story preview, all by writing standard Blazor components.
 

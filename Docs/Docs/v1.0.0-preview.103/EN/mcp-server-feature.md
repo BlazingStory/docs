@@ -11,13 +11,13 @@ To see what the MCP server feature can do, watch the following introduction vide
   Your browser does not support the video tag.
 </video>
 
-Currently, the MCP server feature is available only in the Blazing Story app running on Blazor Server. It is not available in the Blazing Story app running on Blazor WebAssembly.
+Currently, the MCP server feature is available only in a Blazing Story app running on Blazor Server. It is not available in a Blazing Story app running on Blazor WebAssembly.
 
 ## Available Tools
 
 Once an AI agent is connected to the Blazing Story MCP server, the agent can use the following tools. They fall into two groups, the tools for **components and their stories**, and the tools for **custom documentation pages**.
 
-### Component and Story Tools
+### Component And Story Tools
 
 These tools let an AI agent find out which components your catalog offers and how to use them. So the agent can generate code that matches the real APIs of your components, instead of guessing.
 
@@ -57,7 +57,7 @@ To enable the MCP server feature in your existing Blazing Story app, follow thes
 
 2. Add the `BlazingStory.McpServer` package reference to your Blazing Story app project.
 
-   If you use Visual Studio, you can do that by right-clicking the project in the solution explorer and selecting "Manage NuGet Packages...", then searching for the `BlazingStory.McpServer` package and installing it.
+   If you use Visual Studio, you can do that by right-clicking the project in the Solution Explorer and selecting "Manage NuGet Packages...", then searching for the `BlazingStory.McpServer` package and installing it.
 
    If you use the dotnet CLI, run the following command.
 

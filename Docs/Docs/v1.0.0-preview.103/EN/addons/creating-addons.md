@@ -15,13 +15,14 @@ To create a custom addon, you need to reference the `BlazingStory.Addons` NuGet 
 dotnet add package BlazingStory.Addons
 ```
 
-## Step 1: Create the Razor Components
+## Step 1: Create The Razor Components
 
 ### Toolbar Content Component
 
 A toolbar content component is a `.razor` file that renders a button, icon, or drop-down in the toolbar area. The `GlobalArguments` cascading parameter is a shared key-value store for passing state from the toolbar to the preview decorator (see [Preview Decorator Component](#preview-decorator-component) below).
 
-```razor title="MyToolbarContent.razor"
+```razor title="📄 MyToolbarContent.razor"
+@using BlazingStory.Addons
 
 <button @onclick="OnClick">
     @(_enabled ? "✔ Enabled" : "Disabled")
@@ -53,8 +54,9 @@ A panel component can receive the following cascading parameters.
 | `[CascadingParameter(Name = "Story")]` | `IStory?` | The currently displayed story |
 | `[CascadingParameter]` | `ViewMode` | The page that shows the panel (see [ViewMode](#viewmode)) |
 
-```razor title="MyPanel.razor"
+```razor title="📄 MyPanel.razor"
 @using BlazingStory.Abstractions
+@using BlazingStory.Addons
 
 @* Set the tab title *@
 <PanelTitle>My Panel</PanelTitle>
@@ -96,8 +98,7 @@ A preview decorator is a Blazor component that is **rendered as a sibling** of t
 
 A common pattern is to inject a `<style>` tag whose content depends on the `Globals` dictionary, similar to how the built-in Grid addon conditionally loads a stylesheet. The following example renders a CSS outline on the preview body when the toolbar toggle is on:
 
-```razor title="MyPreviewDecorator.razor"
-
+```razor title="📄 MyPreviewDecorator.razor"
 @* Inject a CSS rule into the preview frame when the toggle is enabled. *@
 @if (_enabled)
 {
@@ -130,7 +131,7 @@ The examples above use plain HTML elements to illustrate the fundamentals. In pr
 
 Instead, define your styles in a regular `.css` file and load it using the `ImportStyleSheet` component from `BlazingStory.ToolKit` (described in the [next section](#importstylesheet)) or a standard `<link>` tag. This limitation may be removed in a future version of Blazing Story.
 
-### Using the BlazingStory.ToolKit
+### Using The BlazingStory.ToolKit
 
 When building addons, you will often want toolbar buttons, popup menus, icons, and other UI elements that match the look and feel of the built-in Blazing Story addons. The **`BlazingStory.ToolKit`** NuGet package provides these reusable components. In fact, all of Blazing Story's built-in addons are built using this same toolkit.
 
@@ -146,6 +147,7 @@ dotnet add package BlazingStory.ToolKit
 `IconButton` renders a toolbar-style button with a built-in SVG icon. When used with the `Active` parameter, it visually indicates an on/off state, making it perfect for toggle actions.
 
 ```razor
+@using BlazingStory.Addons
 @using BlazingStory.ToolKit.Buttons
 @using BlazingStory.ToolKit.Icons
 
@@ -232,10 +234,13 @@ When `Disabled` is `false` (i.e. the stylesheet should be active), the component
 `Badge` renders a small label, typically placed inside a `<PanelTitle>` to add a notification indicator or counter to a panel tab.
 
 ```razor
+@using BlazingStory.Addons
+@using BlazingStory.ToolKit.Icons
+
 <PanelTitle>Actions <Badge Text="@_count.ToString()" /></PanelTitle>
 ```
 
-## Step 2: Create the Addon Class
+## Step 2: Create The Addon Class
 
 Now that the Razor components are ready, create a class that implements the `IAddon` interface from the `BlazingStory.Addons` namespace. Its `Initialize` method receives an `IAddonBuilder` and registers the components you created in Step 1:
 
@@ -262,7 +267,7 @@ public class MyCustomAddon : IAddon
 }
 ```
 
-### Order parameter
+### Order Parameter
 
 The `order` parameter controls the position of the component relative to other registered toolbar items or panels. Lower values appear first (further to the left in the toolbar, or as earlier tabs in the panel). Built-in addons use orders in the range 100-900, so values like `1000` or higher are safe for custom addons.
 
@@ -307,7 +312,7 @@ The same preview frame can move between a Docs page and the canvas page without 
 
 Blazing Story renders the story only after the value is known. So `null` never means "not known yet".
 
-## Step 3: Register the Addon
+## Step 3: Register The Addon
 
 Addons are registered in the `<BlazingStoryApp>` component via the `OnInitialize` callback parameter. This callback receives an `IBlazingStoryBuilder` which exposes the `Addons` property of type `IAddonStore`:
 
@@ -342,8 +347,7 @@ To register multiple addons, use a separate method:
 
 Here is a minimal end-to-end example of an addon that toggles a CSS grid overlay on the story canvas, using `BlazingStory.ToolKit` components:
 
-**`MyGridAddon.cs`**
-```csharp
+```csharp title="📄 MyGridAddon.cs"
 using BlazingStory.Addons;
 
 namespace MyAddonLibrary;
@@ -359,8 +363,9 @@ public class MyGridAddon : IAddon
 }
 ```
 
-**`MyGridToolbar.razor`**: Uses `IconButton` from the ToolKit for a native look.
-```razor
+The toolbar content component uses `IconButton` of the ToolKit, so it looks the same as the built-in toolbar buttons.
+
+```razor title="📄 MyGridToolbar.razor"
 @using BlazingStory.Addons
 @using BlazingStory.ToolKit.Buttons
 @using BlazingStory.ToolKit.Icons
@@ -382,8 +387,9 @@ public class MyGridAddon : IAddon
 }
 ```
 
-**`MyGridDecorator.razor`**: Uses `ImportStyleSheet` from the ToolKit to conditionally load a CSS file.
-```razor
+The preview decorator uses `ImportStyleSheet` of the ToolKit, to load the CSS file only while the grid is on.
+
+```razor title="📄 MyGridDecorator.razor"
 @using BlazingStory.ToolKit.Styles
 
 <ImportStyleSheet Href="./_content/MyAddonLibrary/css/grid-overlay.css"
@@ -399,9 +405,9 @@ public class MyGridAddon : IAddon
 }
 ```
 
-**Registration in `App.razor`**
+Finally, register the addon in `App.razor`.
 
-```razor
+```razor title="📄 App.razor"
 @using MyAddonLibrary
 
 <BlazingStoryApp Assemblies="[typeof(App).Assembly]"
