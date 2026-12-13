@@ -1,0 +1,29 @@
+/* /Pages/VersionsPage.razor.rz.scp.css */
+.versions-page[b-k15fmunoxf] {
+    max-width: 48rem;
+    padding: 2rem;
+}
+
+.version-list[b-k15fmunoxf] {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.version-list a[b-k15fmunoxf] {
+    display: block;
+    padding: .6rem 1rem;
+    border-radius: var(--bs-radius);
+    color: var(--bs-menu-text);
+}
+
+.version-list a:hover[b-k15fmunoxf] {
+    background-color: var(--bs-hover-overlay);
+    text-decoration: none;
+}
+
+.version-list a.active[b-k15fmunoxf] {
+    color: var(--bs-color-primary);
+    background-color: var(--bs-active-overlay);
+    font-weight: 500;
+}
