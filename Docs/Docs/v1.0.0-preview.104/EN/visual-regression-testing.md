@@ -240,7 +240,13 @@ Screenshots differ subtly between machines. A different graphics stack, a differ
 The generated project therefore ships a Dev Container definition (`.devcontainer/devcontainer.json`) based on the official Playwright container image, with the CLI of your chosen storage service and the Playwright extension for VS Code already included. Open the VRT project folder in VS Code and run **"Reopen in Container"**. Then the tests run in the same environment as everybody else's, including your CI/CD pipeline.
 
 > [!NOTE]
-> When the tests run inside the container, `localhost` in the base URL is automatically rewritten to `host.docker.internal`, so a Blazing Story app running on your host machine is still reachable from inside the container without any configuration change.
+> Inside the container, `localhost` means the container itself, not your machine. So when the base URL uses `localhost`, each test run relays that port in the container to the same port on your machine (`host.docker.internal`). A Blazing Story app running on your machine is then reachable without any configuration change.
+>
+> The browser still opens `localhost`, and the URL is not rewritten to `host.docker.internal`. This matters because a Blazor WebAssembly app does not start on a plain HTTP URL with any other host name.
+>
+> - If the port is already in use in the container, the relay is skipped, and the app in the container is tested.
+> - Set the `VRT_SKIP_HOST_RELAY` environment variable to `1` to turn the relay off.
+> - On Linux, make the app on your machine listen on all network interfaces, for example with `--urls http://0.0.0.0:5000`. The container cannot reach an app that listens only on `localhost`.
 
 ## Configuration
 
@@ -268,6 +274,7 @@ As the code above shows, an environment variable takes precedence over the value
 | `VRT_STORAGE_ACCOUNT` | The Azure Storage account name. |
 | `VRT_STORAGE_CONTAINER` | The Azure blob container name. |
 | `VRT_SKIP_CLOUD` | Set it to `1` to run the tests without touching the storage service, for example when working offline. |
+| `VRT_SKIP_HOST_RELAY` | Set it to `1` to turn off the relay from `localhost` in the container to your machine (see [Running In A Dev Container](#running-in-a-dev-container-recommended)). |
 
 These variables can also be written into a `.env` file at the project root. `vrt.config.ts` loads it automatically, and the generated `.gitignore` keeps it out of your repository, which makes `.env` the right place for anything secret. A variable that is already set in the shell still wins over `.env`.
 
