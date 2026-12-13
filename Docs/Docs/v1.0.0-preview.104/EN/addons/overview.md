@@ -25,7 +25,7 @@ The addon API is distributed in separate NuGet packages:
 |---------|---------|
 | `BlazingStory.Addons` | Public API: `IAddon`, `IAddonBuilder`, `IAddonStore`, `GlobalArguments`, `ViewMode`, `PanelTitle` |
 | `BlazingStory.Addons.BuiltIns` | Built-in addons shipped with Blazing Story |
-| `BlazingStory.ToolKit` | Reusable UI components (buttons, menus, icons, etc.) and utilities for building addons |
+| `BlazingStory.ToolKit` | Reusable UI components (buttons, menus, icons, etc.) and utilities for building addons. See [BlazingStory.ToolKit](./toolkit) |
 
 > [!NOTE]
 > The main `BlazingStory` package depends on `BlazingStory.Addons.BuiltIns`, which in turn depends on `BlazingStory.Addons` and `BlazingStory.ToolKit`. When using the standard Blazing Story project templates, all packages are already available. You only need to explicitly reference `BlazingStory.Addons` (and optionally `BlazingStory.ToolKit`) when creating a **separate class library project** for your own addon.

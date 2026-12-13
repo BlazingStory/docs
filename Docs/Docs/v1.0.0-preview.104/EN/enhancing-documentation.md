@@ -105,6 +105,10 @@ This will display the provided HTML content as the description for the "Default"
 
 You can use any HTML markup within the `<Description>` render fragment to format your story's description.
 
+## Marking A Component As Deprecated
+
+Starting from v1.0.0-preview.104, if a component has the `[Obsolete]` attribute, its "Docs" page shows a "**Deprecated**" note under the component name, together with the message of the attribute. Its stories also get the "Deprecated" badge. See [Obsolete Components](./story-tags-and-badges#obsolete-components) for details.
+
 ## The "Show code" View
 
 Each story preview on a "Docs" page has a "Show code" button. It opens a view that shows the markup inside the `<Template>` of that story. The values of the story's arguments are filled in as attributes, and the code is highlighted as Razor.

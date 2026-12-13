@@ -5,8 +5,16 @@
       "displayText": { "EN": "📖 Introduction" },
       "items": [
         { "slug": "overview", "displayText": { "EN": "Overview" } },
-        { "slug": "getting-started", "displayText": { "EN": "Getting Started" } },
+        { "slug": "getting-started", "displayText": { "EN": "Getting Started" } }
+      ]
+    },
+    {
+      "displayText": { "EN": "✍️ Writing Stories" },
+      "items": [
         { "slug": "structure-of-stories", "displayText": { "EN": "Structure Of \"stories\"" } },
+        { "slug": "configure-arguments", "displayText": { "EN": "Configure Arguments" } },
+        { "slug": "configure-layouts", "displayText": { "EN": "Configure Layouts" } },
+        { "slug": "include-custom-css-and-js", "displayText": { "EN": "Include Custom CSS And JS" } },
         { "slug": "story-tags-and-badges", "displayText": { "EN": "Story Tags And Badges" } }
       ]
     },
@@ -18,33 +26,28 @@
       ]
     },
     {
-      "displayText": { "EN": "⚙️ Configuration" },
+      "displayText": { "EN": "⚙️ App Configuration" },
       "items": [
-        { "slug": "configure-layouts", "displayText": { "EN": "Configure Layouts" } },
-        { "slug": "configure-arguments", "displayText": { "EN": "Configure Arguments" } },
+        { "slug": "customize-title-and-brand-logo", "displayText": { "EN": "Customize Title And Logo" } },
+        { "slug": "prefers-color-scheme", "displayText": { "EN": "Prefers Color Scheme" } },
         { "slug": "sorting-navigation-tree-items", "displayText": { "EN": "Sorting Navigation Tree Items" } },
         { "slug": "configure-pathbase", "displayText": { "EN": "Configure Path Base" } },
-        { "slug": "include-custom-css-and-js", "displayText": { "EN": "Include Custom CSS And JS" } }
-      ]
-    },
-    {
-      "displayText": { "EN": "🎨 Appearance" },
-      "items": [
-        { "slug": "prefers-color-scheme", "displayText": { "EN": "Prefers Color Scheme" } },
-        { "slug": "customize-title-and-brand-logo", "displayText": { "EN": "Customize Title And Logo" } }
+        { "slug": "hot-reloading", "displayText": { "EN": "Hot Reloading [Preview]" } }
       ]
     },
     {
       "displayText": { "EN": "🧩 Addons" },
       "items": [
         { "slug": "addons/overview", "displayText": { "EN": "Overview" } },
-        { "slug": "addons/creating-addons", "displayText": { "EN": "Creating Custom Addons" } }
+        { "slug": "addons/creating-addons", "displayText": { "EN": "Creating Custom Addons" } },
+        { "slug": "addons/toolkit", "displayText": { "EN": "BlazingStory.ToolKit" } }
       ]
     },
     {
-      "displayText": { "EN": "🧪 Testing" },
+      "displayText": { "EN": "🧪 Testing And Automation" },
       "items": [
-        { "slug": "visual-regression-testing", "displayText": { "EN": "Visual Regression Testing" } }
+        { "slug": "visual-regression-testing", "displayText": { "EN": "Visual Regression Testing" } },
+        { "slug": "javascript-api", "displayText": { "EN": "JavaScript API" } }
       ]
     },
     {
@@ -52,13 +55,6 @@
       "items": [
         { "slug": "mcp-server-feature", "displayText": { "EN": "MCP Server Feature" } },
         { "slug": "agent-skills", "displayText": { "EN": "Agent Skills" } }
-      ]
-    },
-    {
-      "displayText": { "EN": "🛠️ Development" },
-      "items": [
-        { "slug": "javascript-api", "displayText": { "EN": "JavaScript API" } },
-        { "slug": "hot-reloading", "displayText": { "EN": "Hot Reloading [Preview]" } }
       ]
     },
     {
