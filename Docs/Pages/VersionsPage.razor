@@ -1,0 +1,62 @@
+@page "/versions"
+@inject DocsCatalogService Catalog
+@inject DocsUiState UiState
+
+<PageTitle>Documentation Versions | Blazing Story</PageTitle>
+
+<div class="versions-page">
+    <h1>Documentation Versions</h1>
+    <p>Choose the documentation for the version of Blazing Story you use.</p>
+
+    @if (this._catalog is not null)
+    {
+        <ul class="version-list">
+            @foreach (var version in this._catalog.Versions)
+            {
+                <li>
+                    <a class="@(version.Version == this.UiState.Version ? "active" : "")" href="@this.UrlFor(version.Version)">
+                        @version.DisplayText.Text(version.Version)
+                    </a>
+                </li>
+            }
+        </ul>
+    }
+</div>
+
+@code
+{
+    private VersionCatalog? _catalog;
+
+    private readonly Dictionary<string, string> _landingSlugs = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        this._catalog = await this.Catalog.GetVersionCatalogAsync();
+        var defaultVersion = this._catalog.DefaultVersion;
+
+        // Opened directly, no document has set a version yet, and the version selector and the search box need one.
+        // "DocumentPreloadService" has already cached this sidebar, so the version selector gets its label on the first render.
+        if (this.UiState.Version.Length == 0)
+        {
+            var defaultSidebar = await this.Catalog.GetSidebarAsync(defaultVersion);
+            this.UiState.SetCurrentDocument(defaultVersion, defaultVersion, defaultSidebar?.DefaultSlug ?? "");
+        }
+
+        var versions = this._catalog.Versions.Select(version => version.Version).Where(version => version != defaultVersion).ToArray();
+        var sidebars = await Task.WhenAll(versions.Select(version => this.Catalog.GetSidebarAsync(version).AsTask()));
+        foreach (var (version, sidebar) in versions.Zip(sidebars))
+        {
+            if (sidebar is not null) this._landingSlugs[version] = sidebar.DefaultSlug;
+        }
+    }
+
+    // A version folder URL such as "v1.0.0-preview.103/" has no prerendered "index.html" on GitHub Pages,
+    // so each link names the landing document once its sidebar has been loaded.
+    private string UrlFor(string version)
+    {
+        var defaultVersion = this._catalog?.DefaultVersion ?? "";
+        return this._landingSlugs.TryGetValue(version, out var slug)
+            ? DocRoutes.Doc(version, defaultVersion, slug)
+            : DocRoutes.VersionHome(version, defaultVersion);
+    }
+}

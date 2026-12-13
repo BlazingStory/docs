@@ -12,7 +12,7 @@
     @if (this._catalog is not null)
     {
         <ul class="version-selector-menu @(this._isOpen ? "open" : "")">
-            @foreach (var version in this._catalog.Versions)
+            @foreach (var version in this.ListedVersions)
             {
                 <li>
                     <a class="version-selector-item @(version.Version == this.UiState.Version ? "active" : "")"
@@ -22,15 +22,30 @@
                     </a>
                 </li>
             }
+            @if (this._catalog.Versions.Count > RecentVersionCount)
+            {
+                <li>
+                    <a class="version-selector-item version-selector-more" href="@DocRoutes.VersionList"
+                       @onclick="this.Close">
+                        Older versions&hellip;
+                    </a>
+                </li>
+            }
         </ul>
     }
 </div>
 
 @code
 {
+    private const int RecentVersionCount = 5;
+
     private VersionCatalog? _catalog;
 
     private bool _isOpen;
+
+    // The version on display stays listed even when it is older, so the menu can mark it as active.
+    private IEnumerable<DocVersion> ListedVersions => this._catalog?.Versions
+        .Where((version, index) => index < RecentVersionCount || version.Version == this.UiState.Version) ?? [];
 
     private string CurrentLabel => this._catalog?.Versions
         .FirstOrDefault(version => version.Version == this.UiState.Version)?.DisplayText.Text(this.UiState.Version) ?? "";
@@ -40,6 +55,8 @@
     protected override async Task OnInitializedAsync() => this._catalog = await this.Catalog.GetVersionCatalogAsync();
 
     private void Toggle() => this._isOpen = !this._isOpen;
+
+    private void Close() => this._isOpen = false;
 
     private string UrlFor(string version) => DocRoutes.Doc(version, this.UiState.DefaultVersion, this.UiState.Slug);
 

@@ -5,7 +5,8 @@ Documentation site for [Blazing Story](https://github.com/jsakamoto/BlazingStory
 ## Project layout
 
 - `Docs/` — the Blazor WASM app (`BlazingStory.Docs.csproj`).
-  - `Pages/DocPage.razor` — the single route (`/` and `/{*Path}`) that resolves `{version}/{slug}` from the URL, loads the sidebar and Markdown, and renders the page.
+  - `Pages/DocPage.razor` — the route of every documentation page (`/` and `/{*Path}`) that resolves `{version}/{slug}` from the URL, loads the sidebar and Markdown, and renders the page.
+  - `Pages/VersionsPage.razor` — the page at `/versions` that lists every entry of `versions.json`. The router picks it over the catch-all route of `DocPage`. Each entry links to the landing page of its version, which is the `defaultSlug` of that version's `sidebar.json`, because a bare version folder URL such as `v1.0.0-preview.103/` has no prerendered file to serve on GitHub Pages.
   - `Layout/` — chrome components: `Sidebar`, `TableOfContents`, `NavBar`, `SearchBox`, `Breadcrumbs`, `DocPagination`, `VersionSelector`, `ThemeToggle`, `SiteFooter`, `MainLayout`.
   - `Services/`
     - `DocsCatalogService` — fetches and caches `Docs/versions.json` and each version's `sidebar.json`.
@@ -43,10 +44,23 @@ Documentation site for [Blazing Story](https://github.com/jsakamoto/BlazingStory
 
 1. Add/edit the `.md` file under `Docs/Docs/v{version}/EN/`. Images go in that version's `assets/` folder; link to them with a relative path.
 2. Add the page to the matching `sidebar.json` (`slug` = filename without `.md`, relative to the `EN` folder — e.g. `addons/overview`). A page not listed in `sidebar.json` cannot be reached from the sidebar and its prev/next pagination won't include it, even if the file exists.
-3. Only touch `versions.json` / create a new `v{version}` folder when cutting a new documentation version, not for routine content edits — existing published versions are treated as frozen snapshots (each has its own copy of every file).
+3. Only touch `versions.json` / create a new `v{version}` folder when cutting a new documentation version, not for routine content edits — existing published versions are treated as frozen snapshots (each has its own copy of every file). See "When to cut a new documentation version" below for when a release needs one.
 4. Admonitions use GFM alert syntax (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`), not Docusaurus `:::` fences — `UseAlertBlocks()` in `MarkdownService` is what renders these.
 5. Code fences use a language name registered with `AddPrismizorLanguageRegistry` in `Program.cs` (`csharp`, `bash`, `cshtml`, `markup`, and so on, or aliases such as `cs`, `sh`, `razor`, and `html`). Any other name is rendered as plain text.
 6. Nothing has to be done about the search index. The next build regenerates the index of any version whose `.md` files or `sidebar.json` changed.
+
+## When to cut a new documentation version
+
+Blazing Story ships new releases often, and every documentation version adds one more entry to the version selector and one more search index to the build. So a release gets its own documentation version only when the text of the current version would mislead its readers.
+
+- Cut a new version when the release changes or removes something that the current version documents. For example, an API is renamed or removed, a default value changes, or the steps to do something are different now.
+- Do not cut one when the release only adds something. Write the new feature into the current version and name the release it came with, for example "Available since 1.0.0-preview.105". Readers on an older release can then see that they do not have it yet.
+
+### Keeping the version selector short
+
+`Layout/VersionSelector.razor` lists only the five newest entries of `versions.json` (`RecentVersionCount`). When the reader is on an older version, that version is listed too, so the menu can mark it as active. The last entry, "Older versions", opens `Pages/VersionsPage.razor`, which lists every version.
+
+A later option is an `archived` flag on an entry of `versions.json`. An archived version would not appear in the version selector but only in `Pages/VersionsPage.razor`, and `Docs.IndexGenerator` and `SearchBox` would skip it, so it would have no search index. Its pages would still open at their URLs, so links from outside keep working. Take this step when the list of versions or the build time grows too large. As a reference point, in December 2026 the index generator took about 6.5 seconds on GitHub Actions for 10 versions with 1,058 chunks. Every build there runs on a fresh checkout, so the timestamp check of the generator never skips a version, and that time grows with every version.
 
 ## Vector search
 
@@ -113,4 +127,5 @@ Most of what the browser loads is build output rather than repository content: t
 
 - Target framework is `net11.0` with nullable reference types and implicit usings enabled — keep new C# consistent with that.
 - Async I/O uses `async`/`await` throughout (`ValueTask` for the cached service methods); follow the same pattern for new async code.
+- Styles of a new component go in a `*.razor.css` beside it (`index.html` already links the bundle `BlazingStory.Docs.styles.css`). The rules in `wwwroot/css/app.css` came over from the Docusaurus version of the site, which had no scoped CSS.
 - This is a content-heavy repo: most changes are Markdown edits under `Docs/Docs/`, not C# changes. Treat past published version folders as read-only history unless explicitly asked to backport a fix.

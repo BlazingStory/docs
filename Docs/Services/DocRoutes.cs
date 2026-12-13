@@ -21,8 +21,15 @@ public static class DocRoutes
     /// <summary>The catalog of every published documentation version.</summary>
     public static readonly string VersionCatalogFile = $"Docs/versions.json{_CacheBuster}";
 
+    /// <summary>The page that lists every documentation version, including the ones the version selector leaves out.</summary>
+    public const string VersionList = "versions";
+
     public static string Doc(string version, string defaultVersion, string slug)
         => version == defaultVersion ? slug : $"{version}/{slug}";
+
+    /// <summary>The landing page of one documentation version.</summary>
+    public static string VersionHome(string version, string defaultVersion)
+        => version == defaultVersion ? Home : Doc(version, defaultVersion, "");
 
     public static string SidebarFile(string version) => $"Docs/{version}/sidebar.json{_CacheBuster}";
 
