@@ -16,19 +16,36 @@ Blazing Story publishes **agent skills** that help AI coding assistants write Bl
 
 | Skill | What it does |
 |---|---|
-| `blazing-story-story` | Generates a `.stories.razor` file for a Blazor UI component |
-| `blazing-story-addon` | Generates and registers a custom addon (toolbar item, panel tab, or preview decorator) |
+| `blazing-story-story` | Generates or updates a `.stories.razor` file for a Blazor UI component, including its controls, layouts, and [tags](./story-tags-and-badges) |
+| `blazing-story-addon` | Generates and registers a custom addon (toolbar item, panel tab, preview decorator, or item label in the sidebar) |
+
+Each skill is written for the latest Blazing Story at the time of its release. When your project uses an older Blazing Story, the skills avoid the features that your version does not have.
 
 ## Installation
 
-Skills are installed through the [GitHub CLI](https://cli.github.com/) using the `gh skill` subcommand:
+Skills are installed through the `gh skill` subcommand of the [GitHub CLI](https://cli.github.com/). It needs GitHub CLI v2.90.0 or later.
 
 ```shell
 gh skill install BlazingStory/agent-skills blazing-story-story
 gh skill install BlazingStory/agent-skills blazing-story-addon
+
+# Or install both skills at once
+gh skill install BlazingStory/agent-skills --all
 ```
 
-See the [agent-skills repository](https://github.com/BlazingStory/agent-skills) for the supported `gh` version and any additional prerequisites.
+By default, `gh skill install` puts the skills into the current repository. To name your AI coding assistant, or to install the skills for all your projects, use the `--agent` and `--scope` options.
+
+```shell
+gh skill install BlazingStory/agent-skills --all --agent claude-code --scope user
+```
+
+The skills are updated for new versions of Blazing Story. To get the latest skills, run the following command.
+
+```shell
+gh skill update --all
+```
+
+See the [agent-skills repository](https://github.com/BlazingStory/agent-skills) for any other prerequisites.
 
 ## Usage
 
