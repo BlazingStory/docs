@@ -23,9 +23,32 @@ These tools let an AI agent find out which components your catalog offers and ho
 
 | Tool | What it does |
 | --- | --- |
-| `getComponents` | Lists every component in the catalog with its name, type, and a short summary. *Gives the agent a map of what is available before it writes any code.* |
-| `getComponentParameters` | Returns all parameters of a given component, with their names, types, summaries, and allowed values (such as enum choices). *Prevents the agent from inventing non-existent parameters or passing invalid values.* |
-| `getComponentStories` | Returns all stories defined for a given component, each with a ready-to-use code snippet. *Lets the agent follow your established usage patterns by learning from working examples.* |
+| `getComponents` | Lists every component in the catalog with its name, type, a short summary, its tags, and whether it is obsolete. *Gives the agent a map of what is available before it writes any code.* |
+| `getComponentParameters` | Returns all parameters of a given component, with their names, types, summaries, allowed values (such as enum choices), and whether they are obsolete. *Prevents the agent from inventing non-existent parameters or passing invalid values.* |
+| `getComponentStories` | Returns all stories defined for a given component, each with a ready-to-use code snippet and its tags. *Lets the agent follow your established usage patterns by learning from working examples.* |
+
+#### Tags And Obsolete Information
+
+Starting from v1.0.0-preview.104, these tools also return the following information. It helps the agent avoid a component or a parameter that should not be used in new code.
+
+| Tool | Field | Description |
+| --- | --- | --- |
+| `getComponents` | `tags` | The tags of each component, such as `beta` (see [Story Tags And Badges](./story-tags-and-badges)). |
+| `getComponents` | `obsolete` | Whether each component has the `[Obsolete]` attribute, and its message. |
+| `getComponentStories` | `tags` | The tags of each story, including the tags inherited from the component. |
+| `getComponentParameters` | `obsolete` | Whether each parameter has the `[Obsolete]` attribute, and its message. |
+
+`obsolete` is an object with two fields. `isObsolete` is a boolean. `message` is the message of the `[Obsolete]` attribute, or `null` when there is no attribute or the attribute has no message. `obsolete` is always present, also when the component or the parameter is not obsolete.
+
+```json
+{
+  "componentName": "OldButton",
+  "componentType": "MyApp.Components.OldButton",
+  "summary": "A button of the old design.",
+  "tags": ["deprecated"],
+  "obsolete": { "isObsolete": true, "message": "Use the NewButton component instead." }
+}
+```
 
 ### Custom Documentation Page Tools
 

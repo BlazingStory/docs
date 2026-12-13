@@ -1,6 +1,6 @@
 # Creating Custom Addons
 
-This page walks you through creating your own Blazing Story addon (a custom toolbar button, panel tab, or preview decorator) step by step.
+This page walks you through creating your own Blazing Story addon (a custom toolbar button, panel tab, preview decorator, or item label in the sidebar) step by step.
 
 > [!TIP]
 > **AI-Assisted Addon Creation**
@@ -40,6 +40,23 @@ A toolbar content component is a `.razor` file that renders a button, icon, or d
         _enabled = !_enabled;
         Globals["myAddon.enabled"] = _enabled;
     }
+}
+```
+
+Starting from v1.0.0-preview.104, a toolbar content component can also receive the sidebar item of the current page as an `INavigationItem` cascading value (see [INavigationItem](#inavigationitem)). It is `null` on a custom page.
+
+```razor title="📄 MyCaptionToolbarContent.razor"
+@using BlazingStory.Abstractions
+
+@if (NavigationItem is not null)
+{
+    <span>@NavigationItem.Caption</span>
+}
+
+@code {
+    /// <summary>The sidebar item of the current page.</summary>
+    [CascadingParameter]
+    public INavigationItem? NavigationItem { get; set; }
 }
 ```
 
@@ -122,12 +139,65 @@ A common pattern is to inject a `<style>` tag whose content depends on the `Glob
 
 For side effects that require JavaScript (such as changing background color or intercepting DOM events), inject `IJSRuntime` and call your JavaScript from `OnAfterRenderAsync`, in the same way as the built-in Background and Actions addons.
 
+### Item Label Component
+
+Starting from v1.0.0-preview.104, an addon can render a small label, such as a badge or an icon, next to the caption of each item in the sidebar. The built-in tag badges (see [Story Tags And Badges](../story-tags-and-badges)) are made in this way.
+
+An item label component implements the `IItemLabel` interface. It has two properties, and both of them must have the `[Parameter]` attribute. Without it, the label fails at run time.
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `Item` | `INavigationItem` | The sidebar item that this label is rendered for (see [INavigationItem](#inavigationitem)) |
+| `Location` | `ItemLabelLocation` | `ItemLabelLocation.NavigationTree` for the navigation tree, or `ItemLabelLocation.NavigationList` for the search results and the history |
+
+The following example shows a lock mark next to the items that have the `internal` tag.
+
+```razor title="📄 InternalMarkLabel.razor"
+@using BlazingStory.Abstractions
+@using BlazingStory.Addons
+@implements IItemLabel
+
+<span title="Internal use only">🔒</span>
+
+@code {
+    /// <summary>The sidebar item that this label is rendered for.</summary>
+    [Parameter]
+    public INavigationItem Item { get; set; } = default!;
+
+    /// <summary>The place where this label is rendered.</summary>
+    [Parameter]
+    public ItemLabelLocation Location { get; set; }
+}
+```
+
+Which items get the label is decided when you register it (see [Step 2](#step-2-create-the-addon-class)). So this component does not check the tag by itself.
+
+> [!WARNING]
+> If an item label throws an exception, the whole navigation tree, or the whole list of the search results or the history, is replaced with a short error message. The rest of the app keeps working.
+
+#### INavigationItem
+
+`INavigationItem` (namespace `BlazingStory.Abstractions`) represents an item of the sidebar. Item labels receive it as the `Item` parameter, and toolbar contents receive it as a cascading value.
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `Type` | `NavigationItemType` | The kind of the item. `Container` (a folder), `Component`, `Story`, `Docs`, or `CustomPage` |
+| `Caption` | `string` | The text shown for the item, for example `"Primary"` |
+| `NavigationPath` | `string` | The navigation path of the item, for example `"examples-button--primary"`. For a story, a "Docs" page, or a custom page, it is also the ID in the [story index](../javascript-api) |
+| `Tags` | `IReadOnlyList<string>` | The tags of the item (see [Story Tags And Badges](../story-tags-and-badges)) |
+| `Parent` | `INavigationItem?` | The parent item, or `null` for an item at the top level |
+| `Story` | `IStory?` | The story of the item, or `null` when the item is not a story |
+| `ComponentType` | `Type?` | The type of the target component, or `null` when the item is not a component, its "Docs" page, or its story |
+
+> [!NOTE]
+> `NavigationItemType` moved from the `BlazingStory.Internals.Models` namespace to the `BlazingStory.Abstractions` namespace in v1.0.0-preview.104.
+
 The examples above use plain HTML elements to illustrate the fundamentals. In practice, you can build polished, consistent-looking addons using the reusable components described below.
 
 ### Styling Addon Components
 
 > [!WARNING]
-> Blazor's **scoped CSS** (`*.razor.css`) is **not supported** in addon components at this time. This limitation applies to toolbar content, panel, and preview decorator components.
+> Blazor's **scoped CSS** (`*.razor.css`) is **not supported** in addon components at this time. This limitation applies to toolbar content, panel, preview decorator, and item label components.
 
 Instead, define your styles in a regular `.css` file and load it using the `ImportStyleSheet` component from `BlazingStory.ToolKit` (described in the [next section](#importstylesheet)) or a standard `<link>` tag. This limitation may be removed in a future version of Blazing Story.
 
@@ -240,6 +310,22 @@ When `Disabled` is `false` (i.e. the stylesheet should be active), the component
 <PanelTitle>Actions <Badge Text="@_count.ToString()" /></PanelTitle>
 ```
 
+#### ColorBadge
+
+`ColorBadge` (available from v1.0.0-preview.104) renders a small colored badge. It looks the same as the built-in tag badges, and it supports both the light and the dark color schemes. Use it in an item label or a toolbar content component.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `Text` | `string` | The text of the badge (required) |
+| `Color` | `BadgeColor` | The color of the badge. `Grey` (default), `Green`, `Turquoise`, `Blue`, `Purple`, `Pink`, `Red`, `Orange`, or `Yellow` |
+| `Title` | `string?` | The tooltip of the badge |
+
+```razor
+@using BlazingStory.ToolKit.Icons
+
+<ColorBadge Text="Internal" Color="BadgeColor.Blue" Title="Internal use only" />
+```
+
 ## Step 2: Create The Addon Class
 
 Now that the Razor components are ready, create a class that implements the `IAddon` interface from the `BlazingStory.Addons` namespace. Its `Initialize` method receives an `IAddonBuilder` and registers the components you created in Step 1:
@@ -263,13 +349,20 @@ public class MyCustomAddon : IAddon
 
         // Register a preview decorator (placed alongside the story in the preview frame)
         builder.AddPreviewDecorator<MyPreviewDecorator>();
+
+        // Register an item label (shown next to the sidebar items that have the "internal" tag)
+        builder.AddItemLabel<InternalMarkLabel>(
+            order: 1000,
+            match: (item, location) => item.Tags.Contains("internal"));
     }
 }
 ```
 
+The `match` predicate of `AddItemLabel` receives the sidebar item and the place where the label would be rendered. Return `true` to render the label for that item. For example, check `location == ItemLabelLocation.NavigationTree` to show the label only in the navigation tree.
+
 ### Order Parameter
 
-The `order` parameter controls the position of the component relative to other registered toolbar items or panels. Lower values appear first (further to the left in the toolbar, or as earlier tabs in the panel). Built-in addons use orders in the range 100-900, so values like `1000` or higher are safe for custom addons.
+The `order` parameter controls the position of the component relative to other registered toolbar items, panels, or item labels. Lower values appear first (further to the left in the toolbar or in the row of a sidebar item, or as earlier tabs in the panel). Item labels of the same order keep the order of registration. Built-in addons use orders in the range 100-900, so values like `1000` or higher are safe for custom addons.
 
 ### ViewMode
 

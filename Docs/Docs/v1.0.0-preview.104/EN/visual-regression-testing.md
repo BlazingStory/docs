@@ -24,7 +24,7 @@ The baseline screenshots are usually shared with your teammates and your CI/CD p
 
 It is worth knowing what happens during a test run, because it explains most of the behavior described later on this page.
 
-1. Before every test run, the VRT project opens the Blazing Story app in a headless Chromium browser and calls the JavaScript API's `getStoryIndex()` to read the list of stories. The result is written to `tests/stories.json`.
+1. Before every test run, the VRT project opens the Blazing Story app in a headless Chromium browser and calls the JavaScript API's `getStoryIndex()` to read the list of stories. The result, including the tags of each story, is written to `tests/stories.json`.
 2. Baseline screenshots that are missing on your machine are downloaded from the storage service, so a fresh clone or a clean CI agent still compares against the team's baselines.
 3. The test file reads `tests/stories.json` and registers one Playwright test per story. This is why each story appears individually in the VS Code Test Explorer.
 4. Each test navigates to that story's isolated preview page (`/iframe.html?id=<story id>&viewMode=story`), awaits the JavaScript API's `readyView()` so that rendering, fonts, and the opening transition have settled, and then captures the preview area with Playwright's [`toHaveScreenshot()`](https://playwright.dev/docs/test-snapshots).
@@ -285,6 +285,18 @@ The test settings live in `playwright.config.ts`. The values worth knowing about
 Changing the viewport, or anything else that affects rendering, invalidates the existing baselines, so recapture and publish them afterwards.
 
 Everything else follows the standard Playwright Test behavior, so for deeper customization, refer to the [Playwright documentation](https://playwright.dev/docs/test-configuration) and its [snapshot testing guide](https://playwright.dev/docs/test-snapshots).
+
+### Skipping Stories By Tags
+
+`tests/stories.json` keeps the `tags` of each story (see [Story Tags And Badges](./story-tags-and-badges)). So a test can use them, for example to skip some stories. The following change to `tests/vrt.spec.ts` skips the stories that have the `skip-vrt` tag.
+
+```typescript title="📄 tests/vrt.spec.ts"
+const stories = loadStories().filter(
+  (e) => e.type === "story" && !e.tags?.includes("skip-vrt")
+);
+```
+
+`tags` is missing when the Blazing Story app under test is older than v1.0.0-preview.104, so the code above reads it with `?.`. The VRT project also has to be made from the project templates package 1.0.0-preview.104 or later. A VRT project made from an older version does not write `tags` into `tests/stories.json`.
 
 ## Implementing A Custom Storage Adapter
 

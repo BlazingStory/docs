@@ -2,19 +2,20 @@
 
 ## What Is An Addon?
 
-Blazing Story supports an **addon mechanism** that lets you extend the UI with your own custom components. You can add items to the toolbar, add tabs to the addon panel below the canvas, or place additional Blazor components alongside the story preview, all by writing standard Blazor components.
+Blazing Story supports an **addon mechanism** that lets you extend the UI with your own custom components. You can add items to the toolbar, add tabs to the addon panel below the canvas, place additional Blazor components alongside the story preview, or show labels next to the items of the sidebar, all by writing standard Blazor components.
 
 An addon is a class that implements the `IAddon` interface. Through the `Initialize(IAddonBuilder builder)` method, the addon registers its Blazor component types with the Blazing Story runtime, which then renders them at the appropriate locations.
 
 ## Addon Component Types
 
-There are three types of component slots that an addon can contribute to:
+There are four types of component slots that an addon can contribute to:
 
 | Type | Location | Typical use |
 |------|----------|-------------|
 | **Toolbar content** | Toolbar above the story canvas | Toggle switches, drop-down menus, buttons that affect preview state |
 | **Panel** | Tabs of the addon panel below the canvas | Information displays, logs, property editors |
 | **Preview decorator** | Rendered alongside the story in the preview frame | Injecting CSS rules, applying JavaScript-driven side effects (e.g., background color, event interception), or rendering additional DOM content |
+| **Item label** | Next to the caption of each item in the sidebar, including the search results and the history | Badges or icons that show the status of a component or a story |
 
 ## NuGet Packages
 
@@ -51,6 +52,12 @@ Blazing Story comes with the following addons pre-installed:
 | **Controls** | Displays the interactive controls panel for component parameters |
 | **Actions** | Logs component events as they are fired during story interaction |
 | **Accessibility** | Checks the story on the canvas with axe-core, and lists the accessibility violations with their impact and how to fix them |
+
+### Other Addons
+
+| Addon | Description |
+|-------|-------------|
+| **Tag Badges** | Shows the tags of components and stories as colored badges in the sidebar and the toolbar. See [Story Tags And Badges](../story-tags-and-badges) |
 
 ## Sharing State: GlobalArguments
 

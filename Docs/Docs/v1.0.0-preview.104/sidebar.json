@@ -6,7 +6,8 @@
       "items": [
         { "slug": "overview", "displayText": { "EN": "Overview" } },
         { "slug": "getting-started", "displayText": { "EN": "Getting Started" } },
-        { "slug": "structure-of-stories", "displayText": { "EN": "Structure Of \"stories\"" } }
+        { "slug": "structure-of-stories", "displayText": { "EN": "Structure Of \"stories\"" } },
+        { "slug": "story-tags-and-badges", "displayText": { "EN": "Story Tags And Badges" } }
       ]
     },
     {

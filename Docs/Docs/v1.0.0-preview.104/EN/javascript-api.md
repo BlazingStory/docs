@@ -46,6 +46,8 @@ interface StoryIndexEntry {
   name: string;
   /** Whether the entry is a rendered story or a documentation page. */
   type: "story" | "docs";
+  /** The tags of the entry, e.g. ["beta", "new"] */
+  tags: string[];
 }
 ```
 
@@ -59,17 +61,29 @@ An example of what it returns:
       "id": "example-button--docs",
       "title": "Example/Button",
       "name": "Docs",
-      "type": "docs"
+      "type": "docs",
+      "tags": ["beta"]
     },
     "example-button--primary": {
       "id": "example-button--primary",
       "title": "Example/Button",
       "name": "Primary",
-      "type": "story"
+      "type": "story",
+      "tags": ["beta", "new"]
     }
   }
 }
 ```
+
+Starting from v1.0.0-preview.104, each entry has the `tags` array, the same as the `index.json` of Storybook. What it contains depends on the kind of the entry.
+
+| Entry | `tags` |
+|-------|--------|
+| A story | The tags of the story, after the tags of its `<Stories>` component are inherited and the tags with `!` are removed |
+| A "Docs" page | The tags of the component, which come from the `Tags` parameter of its `<Stories>` component (and the `deprecated` tag for an obsolete component) |
+| A custom page | An empty array |
+
+See [Story Tags And Badges](./story-tags-and-badges) for how to give tags to components and stories.
 
 The `id` of an entry is what identifies a view in the app's URL. To display one entry in isolation, without the navigation sidebar and the addon panels, navigate to the following URL.
 
