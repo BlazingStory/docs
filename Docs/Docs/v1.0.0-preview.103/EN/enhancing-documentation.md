@@ -4,7 +4,7 @@ By default, the "Docs" pages in Blazing Story do not contain detailed descriptio
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/docs-page-with-no-description.png)
 
-## Adding Descriptions to Parameters
+## Adding Descriptions To Parameters
 
 To add descriptions of component parameters to the "Docs" pages, write a summary of each parameter in the .razor file of your UI component, in the ["XML documentation comment"](https://learn.microsoft.com/dotnet/csharp/language-reference/xmldoc/) format, as shown below.
 
@@ -50,7 +50,7 @@ After doing that, the XML documentation comments you added to parameters will ap
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/docs-page-with-parameter-description.png)
 
-## Adding Descriptions to Components
+## Adding Descriptions To Components
 
 To add a description of the component itself, rather than of each of its parameters, create a partial class file for the .razor file. (A .razor file has no place to write an XML documentation comment for the component class.)
 
@@ -74,7 +74,7 @@ After doing that, the summary of the component will appear on the "Docs" pages.
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/docs-page-with-component-description.png)
 
-## Adding Descriptions to Individual Stories
+## Adding Descriptions To Individual Stories
 
 You can also add a description to each story. This is useful to explain the purpose of a particular story.
 

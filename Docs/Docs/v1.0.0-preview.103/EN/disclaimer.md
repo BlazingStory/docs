@@ -1,10 +1,9 @@
 # 🙇 Disclaimer
 
-The "Blazing Story" is just my hobby work and a personal technical exhibition, so it is not an officially derived product from the "Storybook". I'd like to keep improving this product for now, but it might be abandoned if I cannot spend enough time on this product in the future. I welcome that somebody forks this product and organizes the maintainers for it.
+"Blazing Story" is just my hobby work and a personal technical exhibition. It is not an official product of the "Storybook" project. I'd like to keep improving this product for now, but it might be abandoned if I cannot spend enough time on it in the future. I would welcome it if somebody forked this product and organized a team of maintainers for it.
 
-From another perspective, the "Blazing Story" is an almost 100% Blazor-native application that re-implemented Storybook's look, behavior, and functionality to mimic it. However, this means that **none of the Storybook community's contributions, numerous add-ins, and related services are available in the "Blazing Story"**.
+From another perspective, "Blazing Story" is an almost 100% Blazor-native application that re-implements the look, behavior, and functionality of Storybook. However, this means that **none of the Storybook community's contributions, its many addons, and its related services are available in "Blazing Story"**.
 
-Therefore, the combination of Blazor custom elements (Web Components) and Storybook might be more promising for the future of UI component catalog solutions for Blazor application development than the "Blazing Story".
+Therefore, the combination of Blazor custom elements (Web Components) and Storybook might be a more promising UI component catalog solution for Blazor application development in the future than "Blazing Story".
 
-However, on the "Blazing Story" side, Blazor application developers can get a Storybook-like UI component catalog solution under the familiar .NET ecosystem without being annoyed by a complex JavaScript front-end development toolchain. This is the most important point I wanted to illustrate through the development of Blazing Story.
-
+However, with "Blazing Story", Blazor application developers can get a Storybook-like UI component catalog in the familiar .NET ecosystem, without being bothered by a complex JavaScript frontend toolchain. This is the most important point I wanted to show through the development of Blazing Story.

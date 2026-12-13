@@ -11,7 +11,6 @@ To add a custom page, create a new Razor component file with the `[CustomPage]` 
 <h3>Example scenario</h3>
 <p>For the example scenario, you already have a Blazor WebAssembly application project, "MyBlazorWasmApp1", that includes the "Button" component.</p>
 ...
-
 ```
 
 Then you will see the custom page like the following example.
@@ -24,9 +23,9 @@ If your custom pages live in another project, such as a shared Razor class libra
 
 ## Using Markdown Files For Custom Pages
 
-In addition to Razor components, Blazing Story supports using **pure** Markdown files (.md) as Custom Pages through integration with the [**"MD2RazorGenerator"**](https://github.com/jsakamoto/MD2RazorGenerator) NuGet package [![NuGet Package](https://img.shields.io/nuget/v/MD2RazorGenerator.svg)](https://www.nuget.org/packages/MD2RazorGenerator/). This allows you to write documentation in Markdown rather than Razor syntax for a more streamlined authoring experience.
+In addition to Razor components, Blazing Story supports using **pure** Markdown files (.md) as custom pages through integration with the [**"MD2RazorGenerator"**](https://github.com/jsakamoto/MD2RazorGenerator) NuGet package [![NuGet Package](https://img.shields.io/nuget/v/MD2RazorGenerator.svg)](https://www.nuget.org/packages/MD2RazorGenerator/). This allows you to write documentation in Markdown rather than Razor syntax for a more streamlined authoring experience.
 
-To use Markdown files as Custom Pages:
+To use Markdown files as custom pages, follow these steps.
 
 1. Add the "MD2RazorGenerator" NuGet package to your Blazing Story project. (A project created from the Blazing Story project templates already has it.)
 
@@ -46,7 +45,7 @@ To use Markdown files as Custom Pages:
    ...
    ```
 
-3. MD2RazorGenerator automatically converts your Markdown files into Razor components with the `CustomPage` attribute applied.
+3. Build the project. MD2RazorGenerator converts your Markdown files into Razor components with the `CustomPage` attribute applied.
 
 This approach combines the simplicity of Markdown for documentation with the power of Blazor's component model.
 

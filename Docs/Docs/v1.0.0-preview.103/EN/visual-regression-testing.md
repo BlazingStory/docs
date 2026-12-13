@@ -237,7 +237,7 @@ npm run snapshots:push
 
 Screenshots differ subtly between machines. A different graphics stack, a different set of installed fonts, or simply a different operating system is enough to shift a few pixels and produce a failure that means nothing. The cure is to always capture and compare inside the same container.
 
-The generated project therefore ships a Dev Container definition (`.devcontainer/devcontainer.json`) based on the official Playwright container image, with the CLI of your chosen storage service and the Playwright extension for VS Code already included. If you open the VRT project folder in VS Code, run **"Reopen in Container"**, and you are running in the same environment as everybody else, including your CI/CD pipeline.
+The generated project therefore ships a Dev Container definition (`.devcontainer/devcontainer.json`) based on the official Playwright container image, with the CLI of your chosen storage service and the Playwright extension for VS Code already included. Open the VRT project folder in VS Code and run **"Reopen in Container"**. Then the tests run in the same environment as everybody else's, including your CI/CD pipeline.
 
 > [!NOTE]
 > When the tests run inside the container, `localhost` in the base URL is automatically rewritten to `host.docker.internal`, so a Blazing Story app running on your host machine is still reachable from inside the container without any configuration change.

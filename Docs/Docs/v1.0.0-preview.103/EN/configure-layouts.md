@@ -56,9 +56,9 @@ If the built-in presets don't meet your needs, you can create your own layout co
 
 A story rendered with the layout above will be wrapped in `<YourThemeProvider>` (useful for cascading values) and will have 24 px of padding on all sides.
 
-### Tips for Implementing Custom Layouts
+### Tips For Implementing Custom Layouts
 
-#### Detecting the Frame Context
+#### Detecting The Frame Context
 
 The `<body>` element of the preview frame has a `data-bs-parent-frame` attribute. It tells which page of Blazing Story shows the frame.
 
@@ -108,7 +108,7 @@ To remove the margin entirely in your custom layout, for example, you can set:
 --bs-preview-body-margin: 0px;
 ```
 
-#### Reading the Zoom Level
+#### Reading The Zoom Level
 
 The current zoom level of the preview frame is available via the `--bs-zoom` CSS custom property set on the `<body>` element. Always reference it with a fallback of `1`:
 
