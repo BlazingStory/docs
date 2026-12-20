@@ -1,6 +1,6 @@
 # Story Tags And Badges
 
-Starting from v1.0.0-preview.104, you can give tags to components and stories, such as `beta` or `new`. Blazing Story shows some of those tags as colored badges in the sidebar and the toolbar. Other tools can also read the tags, such as the [JavaScript API](./javascript-api), the [MCP server](./mcp-server-feature), and the [visual regression test project](./visual-regression-testing).
+Starting from v1.0.0-preview.104, you can give tags to components and stories, such as `beta` or `new`. Blazing Story shows some of those tags as colored badges in the sidebar and the toolbar. Starting from v1.0.0-preview.105, you can also [filter the sidebar by tags](#filtering-the-sidebar-by-tags). Other tools can also read the tags, such as the [JavaScript API](./javascript-api), the [MCP server](./mcp-server-feature), and the [visual regression test project](./visual-regression-testing).
 
 ## Adding Tags
 
@@ -120,6 +120,33 @@ Each item of `Badges` is a `TagBadge` object with the following properties.
 | `Color` | The color of the badge. `BadgeColor` has nine colors, `Grey`, `Green`, `Turquoise`, `Blue`, `Purple`, `Pink`, `Red`, `Orange`, and `Yellow`. |
 
 The order of `Badges` is the priority. Each tag uses the first badge in the list that matches it. The sidebar shows the badge of the highest priority, and the toolbar shows the badges in this order.
+
+## Filtering The Sidebar By Tags
+
+Starting from v1.0.0-preview.105, the search field of the sidebar has the "Tag filters" button. It works like the tag filter of Storybook.
+
+The menu lists "Documentation", which means the "Docs" pages and the custom pages, and every tag that a page has. A tag without a badge is listed too. Each item shows the number of its pages.
+
+- To include an item, check its checkbox.
+- To exclude an item, hover over it and click the "Exclude" button.
+- "Select all" checks every item, and "Clear filters" removes the selection.
+
+A page is shown when all of the following are true.
+
+- It matches no excluded item.
+- If "Documentation" is included, it is a "Docs" page or a custom page.
+- If any tag is included, it has at least one of the included tags.
+
+The filter also applies to the search results and to the keyboard navigation.
+
+The selection is kept in the `tags` query parameter of the URL, not in the browser storage. So you can share a filtered view as a link. An excluded item has a `!` prefix, and "Documentation" is written as `$docs`.
+
+```
+?path=/story/examples-button--default&tags=beta,!outdated,$docs
+```
+
+> [!NOTE]
+> Do not use `$docs` as a tag name. It would be mixed up with "Documentation".
 
 ## Obsolete Components
 

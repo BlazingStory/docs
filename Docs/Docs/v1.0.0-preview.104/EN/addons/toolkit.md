@@ -74,6 +74,13 @@ The `SvgIconType` enum includes icons for common toolbar actions such as `Grid`,
 
 You can also use `MenuItemDivider` to insert a horizontal separator between menu items.
 
+The following parameters are available from v1.0.0-preview.105.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `MenuItem.Icon` | `SvgIconType?` | Shows an icon before the content. Use it instead of placing `<SvgIcon>` in the item by hand. |
+| `PopupMenu.CloseOnClick` | `bool` | The default is `true`. Set it to `false` to keep the menu open while the user clicks items, for example in a menu with checkboxes. |
+
 ## ImportStyleSheet
 
 `ImportStyleSheet` dynamically adds or removes a `<link>` stylesheet in the document. This is particularly useful in **preview decorators** where you need to conditionally load CSS based on toolbar state.
