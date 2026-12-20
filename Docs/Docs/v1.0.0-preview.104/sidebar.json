@@ -14,6 +14,7 @@
         { "slug": "structure-of-stories", "displayText": { "EN": "Structure Of \"stories\"" } },
         { "slug": "configure-arguments", "displayText": { "EN": "Configure Arguments" } },
         { "slug": "configure-layouts", "displayText": { "EN": "Configure Layouts" } },
+        { "slug": "components-with-dependencies", "displayText": { "EN": "Components That Depend On The App" } },
         { "slug": "include-custom-css-and-js", "displayText": { "EN": "Include Custom CSS And JS" } },
         { "slug": "story-tags-and-badges", "displayText": { "EN": "Story Tags And Badges" } }
       ]

@@ -12,7 +12,7 @@ The following picture shows a "stories" file and where each part of it appears i
 - The Blazing Story runtime passes the parameter values that users enter in the "Controls" panel through `context.Args` inside the `<Template>` render fragment. So apply them to the component with `@attributes="context.Args"`, the [attribute splatting syntax](https://learn.microsoft.com/aspnet/core/blazor/components/#attribute-splatting-and-arbitrary-parameters).
 - The markup inside the `<Template>` render fragment is also what the "Show code" button on the "Docs" page shows. See [The "Show code" View](./enhancing-documentation#the-show-code-view).
 
-To learn how to configure the "Controls" panel and the initial values of the parameters, see [Configure Arguments](./configure-arguments). To give tags such as `beta` or `new` to components and stories, see [Story Tags And Badges](./story-tags-and-badges).
+To learn how to configure the "Controls" panel and the initial values of the parameters, see [Configure Arguments](./configure-arguments). To give tags such as `beta` or `new` to components and stories, see [Story Tags And Badges](./story-tags-and-badges). For components that need services, the sign-in state, or a form, see [Components That Depend On The App](./components-with-dependencies).
 
 ## Stories In Another Assembly
 
