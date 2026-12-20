@@ -150,3 +150,20 @@ dotnet run --project ./MyBlazorWasmApp1.Stories
 Then you will see the clone of "Storybook" built on Blazor! 🎉
 
 ![](https://raw.githubusercontent.com/jsakamoto/BlazingStory/main/assets/readme-images/first-run-of-blazingstory.gif)
+
+## Referencing Blazor App Projects
+
+You don't have to move your components to a Razor class library. A Blazing Story app can reference a Blazor app project directly, as well as a Razor class library. This works with Blazor WebAssembly apps, Blazor Web Apps, and Blazor Server apps, in both the WebAssembly and the Server versions of Blazing Story.
+
+> [!NOTE]
+> To reference a Blazor Web App project from the WebAssembly version of Blazing Story, you need v1.0.0-preview.105 or later.
+
+The Blazing Story app also serves the scoped CSS and the static web assets of the referenced app.
+
+### Limits Of The WebAssembly Version
+
+With the WebAssembly version, the assemblies of the referenced app run in the browser. So there are some limits when the referenced app is a server-side app.
+
+- A component with a member of a server-only type cannot be loaded in the browser. An example is `[CascadingParameter] HttpContext HttpContext`. If the component of a story (`TComponent`) has such a member, the whole catalog fails to start. If only a child component has it, only that story fails. One way to avoid this is to keep the server-only code in a layout or a page, and to pass an `EventCallback` to the component instead.
+- A component that injects a server-side service needs a substitute in the Blazing Story app. See [Components That Depend On The App](./components-with-dependencies).
+- The referenced app may use APIs that are part of the ASP.NET Core shared framework, but not of the WebAssembly runtime. In that case, add the matching NuGet packages to the Blazing Story app. For example, you need `Microsoft.Extensions.Configuration.UserSecrets` when the referenced app has a `UserSecretsId`, and `Microsoft.Extensions.Identity.Core` when it calls `ClaimsPrincipal.FindFirstValue()`.
