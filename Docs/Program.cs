@@ -25,6 +25,7 @@ static void ConfigureServices(IServiceCollection services, string baseAddress)
     services.AddSingleton<EmbeddingService>();
     services.AddScoped<SearchIndexService>();
     services.AddScoped<ThemeService>();
+    services.AddScoped<AnalyticsConsentService>();
     services.AddHotKeys2();
 
     // The language names that the code fences of the documents use. Only the grammars listed here survive trimming.

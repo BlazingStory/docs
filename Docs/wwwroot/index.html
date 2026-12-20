@@ -13,11 +13,11 @@
       content="
       default-src 'none';
       base-uri 'self';
-      script-src 'self' 'wasm-unsafe-eval' 'sha256-{importmap}';
+      script-src 'self' https://www.clarity.ms https://scripts.clarity.ms 'wasm-unsafe-eval' 'sha256-{importmap}';
       style-src 'self';
       img-src 'self' https://raw.githubusercontent.com https://img.shields.io;
       media-src 'self' https://github.com https://github-production-user-asset-6210df.s3.amazonaws.com;
-      connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co;
+      connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://*.clarity.ms;
       worker-src 'self';
       object-src 'none';
       form-action 'self';

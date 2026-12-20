@@ -1,0 +1,32 @@
+/* Sticky rather than fixed, so the banner comes after the footer at the end of the page instead of covering it. */
+.consent-banner {
+    position: sticky;
+    bottom: 0;
+    z-index: 130;
+    border-top: 1px solid var(--bs-border);
+    background-color: var(--bs-surface);
+    box-shadow: var(--bs-shadow-menu);
+}
+
+.consent-banner-inner {
+    display: flex;
+    align-items: center;
+    gap: .75rem 2rem;
+    max-width: var(--bs-container-width);
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.consent-banner p {
+    flex: 1;
+    margin: 0;
+    font-size: .9375rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .consent-banner-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

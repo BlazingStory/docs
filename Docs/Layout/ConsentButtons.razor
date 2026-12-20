@@ -1,0 +1,7 @@
+@inject AnalyticsConsentService ConsentService
+
+@* Both buttons look the same on purpose, so the page does not push the visitor toward one of them. *@
+<div class="consent-buttons">
+    <button type="button" @onclick="() => this.ConsentService.SetAsync(true)">Allow</button>
+    <button type="button" @onclick="() => this.ConsentService.SetAsync(false)">Don't allow</button>
+</div>

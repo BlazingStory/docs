@@ -1,0 +1,79 @@
+@page "/privacy"
+@implements IDisposable
+@inject DocsCatalogService Catalog
+@inject DocsUiState UiState
+@inject AnalyticsConsentService ConsentService
+
+@if (!AnalyticsConsentService.IsEnabled)
+{
+    <NotFound />
+}
+else
+{
+    <PageTitle>Privacy | Blazing Story</PageTitle>
+
+    <article class="privacy-page markdown">
+        <h1>Privacy</h1>
+
+        <h2>Microsoft Clarity</h2>
+        <p>
+            If you allow it, this site uses <a href="https://clarity.microsoft.com/" target="_blank" rel="noopener noreferrer">Microsoft Clarity</a>
+            to learn how visitors use the documentation. I use it to find pages that are hard to read or hard to find, and to improve them.
+            Until you allow it, nothing of Clarity is loaded and nothing is sent to it.
+        </p>
+
+        <h3>What it collects</h3>
+        <ul>
+            <li>The pages you visit, and how you click, scroll, and move the mouse on them. Clarity can replay this as a recording.</li>
+            <li>Information about your browser and device, such as the screen size and the language.</li>
+            <li>Your approximate location, which Clarity finds from your IP address.</li>
+        </ul>
+        <p>The text you type into the search box is masked before it leaves your browser.</p>
+
+        <h3>Cookies</h3>
+        <ul>
+            <li><code>_clck</code> keeps a random ID for your browser, so Clarity can recognize a later visit. It lasts up to one year.</li>
+            <li><code>_clsk</code> connects the pages of one visit. It lasts up to one day.</li>
+        </ul>
+        <p>This site tells Clarity not to use cookies for advertising.</p>
+
+        <h3>Who gets the data and for how long</h3>
+        <p>
+            The data goes to Microsoft, which handles it under the
+            <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.
+            Clarity keeps recordings for 30 days. It keeps some recordings and the heatmaps for up to 9 months.
+        </p>
+
+        <h3>Your choice</h3>
+        <p aria-live="polite">@this.ChoiceText</p>
+        <ConsentButtons />
+        <p class="privacy-page-note">
+            You can change this at any time. If you take back your permission, the cookies above are removed and the page reloads without Clarity.
+        </p>
+
+        <h2>Other data</h2>
+        <ul>
+            <li>Your browser remembers your choice above and the light or dark theme you picked. Both stay in your browser.</li>
+            <li>The search box downloads its search model from Hugging Face. The search itself runs in your browser, and your search text is not sent to a server.</li>
+            <li>This site is hosted on GitHub Pages, so GitHub receives your requests, including your IP address.</li>
+        </ul>
+    </article>
+}
+
+@code
+{
+    private string ChoiceText => this.ConsentService.IsAllowed switch
+    {
+        true => "You allow Microsoft Clarity on this site.",
+        false => "You do not allow Microsoft Clarity on this site.",
+        null => "You have not made a choice yet, so Microsoft Clarity is off.",
+    };
+
+    protected override void OnInitialized() => this.ConsentService.Changed += this.OnConsentChanged;
+
+    protected override async Task OnInitializedAsync() => await this.UiState.EnsureCurrentDocumentAsync(this.Catalog);
+
+    private void OnConsentChanged() => this.InvokeAsync(this.StateHasChanged);
+
+    public void Dispose() => this.ConsentService.Changed -= this.OnConsentChanged;
+}

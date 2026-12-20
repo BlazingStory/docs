@@ -9,5 +9,9 @@
     <div class="site-footer-links">
         <a href="https://github.com/BlazingStory/docs/blob/main/THIRD-PARTY-NOTICES.txt" target="_blank"
            rel="noopener noreferrer">Third-Party Notices</a>
+        @if (AnalyticsConsentService.IsEnabled)
+        {
+            <a href="@DocRoutes.Privacy">Privacy</a>
+        }
     </div>
 </footer>
