@@ -1,3 +1,4 @@
+using System.Reflection;
 using Microsoft.JSInterop;
 
 namespace BlazingStory.Docs.Services;
@@ -7,8 +8,16 @@ namespace BlazingStory.Docs.Services;
 /// </summary>
 public sealed class AnalyticsConsentService(IJSRuntime jsRuntime) : IAsyncDisposable
 {
-    // The ID of the project on https://clarity.microsoft.com. It is not a secret. Leaving it blank turns the whole feature off.
-    private static string ProjectId => "";
+    // The build writes the ID into the assembly from the CLARITY_PROJECT_ID environment variable (see the csproj). It is not a secret. No ID turns the whole feature off.
+    private static string ProjectId { get; } = ReadProjectId();
+
+    // The ID ends up in a script URL, so anything but the lowercase letters and digits of a real project ID is dropped.
+    private static string ReadProjectId()
+    {
+        var projectId = typeof(AnalyticsConsentService).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .FirstOrDefault(attribute => attribute.Key == "ClarityProjectId")?.Value?.Trim() ?? "";
+        return projectId.All(character => character is (>= 'a' and <= 'z') or (>= '0' and <= '9')) ? projectId : "";
+    }
 
     /// <summary>Whether this site uses Clarity at all.</summary>
     public static bool IsEnabled => ProjectId.Length > 0;
