@@ -35,7 +35,7 @@ Documentation site for [Blazing Story](https://github.com/jsakamoto/BlazingStory
   - `.model-cache/` — the downloaded model files, ignored by Git.
 - `Docs.Test/` — the NUnit test project (`BlazingStory.Docs.Test.csproj`). See Tests below.
 - `jsmodules/transformers/` — a standalone esbuild + `dts-bundle-generator` project (own `package.json`, not under `Docs/`) that bundles `@huggingface/transformers` into the browser-ready `Docs/wwwroot/lib/transformers/transformers.min.js` and its `Docs/ts/lib/transformers/transformers.min.d.ts`, consumed by `Docs/ts/js/search-embeddings.ts`. It also supplies `Docs/wwwroot/lib/transformers/ort-wasm-simd-threaded.wasm`, the ONNX runtime the bundle loads. None of those three files is committed, nor are `dist/` and `node_modules/`: `TransformersBundle.targets` beside that `package.json` is imported by `BlazingStory.Docs.csproj` and builds them, `npm ci` included, whenever they are missing or older than the npm project. That is why the build needs Node.js on the PATH and why the first build after a clone takes a couple of minutes.
-- `.github/workflows/gh-pages.yml` — builds and publishes the site to GitHub Pages on every push to `main` (see Prerendering below).
+- `.github/workflows/gh-pages.yml` — builds and publishes the site to GitHub Pages once `test.yml` has passed on a push to `main` (see Prerendering below).
 - `THIRD-PARTY-NOTICES.txt` (repo root) — linked from `Docs/Layout/SiteFooter.razor` and `README.md`.
 
 ## How content resolves
@@ -82,7 +82,7 @@ Four things have to stay in step, and getting any of them wrong produces no erro
 
 ## Prerendering and deployment
 
-`Docs/BlazingStory.Docs.csproj` references `BlazorWasmPreRendering.Build` and `PublishSPAforGitHubPages.Build`, so `dotnet publish` (not `dotnet build`/`dotnet run`) renders every route to static HTML and rewrites the SPA fallback for GitHub Pages. `.github/workflows/gh-pages.yml` runs on every push to `main`: it installs the `wasm-tools` workload, runs `dotnet publish Docs/BlazingStory.Docs.csproj -o public -p GHPages=true`, and force-pushes `public/wwwroot` to the `gh-pages` branch via `peaceiris/actions-gh-pages`. Because the served HTML is prerendered, `Program.cs` runs `DocumentPreloadService` right after `builder.Build()` so the WASM app's first render already has the same document the prerenderer produced, instead of flashing blank while it refetches.
+`Docs/BlazingStory.Docs.csproj` references `BlazorWasmPreRendering.Build` and `PublishSPAforGitHubPages.Build`, so `dotnet publish` (not `dotnet build`/`dotnet run`) renders every route to static HTML and rewrites the SPA fallback for GitHub Pages. `.github/workflows/gh-pages.yml` runs when `.github/workflows/test.yml` has succeeded for a push to `main` (it checks out the commit that the tests ran on, via `workflow_run.head_sha`): it installs the `wasm-tools` workload, runs `dotnet publish Docs/BlazingStory.Docs.csproj -o public -p GHPages=true`, and force-pushes `public/wwwroot` to the `gh-pages` branch via `peaceiris/actions-gh-pages`. Because the served HTML is prerendered, `Program.cs` runs `DocumentPreloadService` right after `builder.Build()` so the WASM app's first render already has the same document the prerenderer produced, instead of flashing blank while it refetches.
 
 The prerenderer runs the same components with the same lifecycle methods, with the notable exception of `OnAfterRender`, and it has no browser behind it. So anything that needs one belongs in `OnAfterRender`, which is where `SearchBox` starts its search warm-up and `DocPage` scrolls to an anchor, and markup that has to look different until the runtime arrives asks `OperatingSystem.IsBrowser()`, which is how `SearchBox` renders itself disabled and `DocPage` emits its preload hints. Neither of those shows up in a `dotnet build` or `dotnet run`, so a change around startup, JavaScript interop, or the first render wants a `dotnet publish` before it is believed.
 
@@ -123,7 +123,7 @@ Clarity finds in-app navigation by itself, because it watches `history.pushState
 
 ## Tests
 
-`Docs.Test` uses NUnit with ChainingAssertion and runs on Microsoft.Testing.Platform, which `global.json` turns on for `dotnet test`. `.github/workflows/gh-pages.yml` runs it before the publish step, so a failing test stops the deployment.
+`Docs.Test` uses NUnit with ChainingAssertion and runs on Microsoft.Testing.Platform, which `global.json` turns on for `dotnet test`. `.github/workflows/test.yml` runs it on every pull request and every push to `main`, and `gh-pages.yml` starts only after that run succeeded, so a failing test stops the deployment.
 
 - `TokenizerParityTest` checks that the index generator and the browser side split the same text into the same token ids. It compares a list of hand-picked texts and every chunk of the default documentation version. Run it after updating `Microsoft.ML.Tokenizers` or `@huggingface/transformers`, or after changing the normalization on either side.
 - The browser side of `TokenizerParityTest` is `Docs.Test/js/tokenize.mjs`, which runs the real `wwwroot/js/search-embeddings.js` and the real transformers.js bundle on Node.js. The `BuildSiteScripts` target of the test project builds those two files through the `CompileTypeScript` target of `BlazingStory.Docs.csproj`, without building the whole app.

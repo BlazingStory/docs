@@ -1,5 +1,7 @@
 # Blazing Story Documentation
 
+[![test](https://github.com/BlazingStory/docs/actions/workflows/test.yml/badge.svg)](https://github.com/BlazingStory/docs/actions/workflows/test.yml)
+
 This repository contains the documentation site for [Blazing Story](https://github.com/jsakamoto/BlazingStory), a clone of "Storybook" for Blazor, a frontend workshop for building UI components and pages in isolation.
 
 The site is a Blazor WebAssembly app. It loads versioned Markdown files from `Docs/Docs` at runtime and renders them in the browser.
