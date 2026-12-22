@@ -1,0 +1,30 @@
+@implements IDisposable
+@inject AnalyticsConsentService ConsentService
+
+@if (this.ConsentService.NeedsChoice)
+{
+    <section class="consent-banner" aria-label="Analytics consent">
+        <div class="consent-banner-inner">
+            <p>
+                May this site use Microsoft Clarity to learn how visitors use the documentation?
+                It records page visits, clicks, and scrolling, and it sets cookies.
+                It stays off unless you allow it. <a href="@DocRoutes.Privacy">Privacy</a>
+            </p>
+            <ConsentButtons />
+        </div>
+    </section>
+}
+
+@code
+{
+    protected override void OnInitialized() => this.ConsentService.Changed += this.OnConsentChanged;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await this.ConsentService.InitializeAsync();
+    }
+
+    private void OnConsentChanged() => this.InvokeAsync(this.StateHasChanged);
+
+    public void Dispose() => this.ConsentService.Changed -= this.OnConsentChanged;
+}

@@ -1,0 +1,19 @@
+.consent-buttons {
+    display: flex;
+    gap: .75rem;
+}
+
+.consent-buttons button {
+    min-width: 8rem;
+    padding: .4rem 1rem;
+    border: 1px solid var(--bs-color-primary);
+    border-radius: var(--bs-radius);
+    background-color: var(--bs-surface);
+    color: var(--bs-text);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.consent-buttons button:hover {
+    background-color: var(--bs-active-overlay);
+}

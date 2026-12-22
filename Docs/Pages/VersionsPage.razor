@@ -36,11 +36,7 @@
 
         // Opened directly, no document has set a version yet, and the version selector and the search box need one.
         // "DocumentPreloadService" has already cached this sidebar, so the version selector gets its label on the first render.
-        if (this.UiState.Version.Length == 0)
-        {
-            var defaultSidebar = await this.Catalog.GetSidebarAsync(defaultVersion);
-            this.UiState.SetCurrentDocument(defaultVersion, defaultVersion, defaultSidebar?.DefaultSlug ?? "");
-        }
+        await this.UiState.EnsureCurrentDocumentAsync(this.Catalog);
 
         var versions = this._catalog.Versions.Select(version => version.Version).Where(version => version != defaultVersion).ToArray();
         var sidebars = await Task.WhenAll(versions.Select(version => this.Catalog.GetSidebarAsync(version).AsTask()));

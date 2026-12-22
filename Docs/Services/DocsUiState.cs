@@ -26,6 +26,17 @@ public sealed class DocsUiState
         this.Changed?.Invoke();
     }
 
+    /// <summary>Takes the landing page of the default version when a page outside the documentation was opened directly.</summary>
+    /// <param name="catalogService">The service to read the version catalog and the sidebar from.</param>
+    public async ValueTask EnsureCurrentDocumentAsync(DocsCatalogService catalogService)
+    {
+        if (this.Version.Length > 0) return;
+
+        var defaultVersion = (await catalogService.GetVersionCatalogAsync()).DefaultVersion;
+        var defaultSidebar = await catalogService.GetSidebarAsync(defaultVersion);
+        this.SetCurrentDocument(defaultVersion, defaultVersion, defaultSidebar?.DefaultSlug ?? "");
+    }
+
     public void ToggleSidebar()
     {
         this.IsSidebarOpen = !this.IsSidebarOpen;

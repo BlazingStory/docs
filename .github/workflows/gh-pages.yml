@@ -31,6 +31,9 @@ jobs:
 
       # Publish the site
       - name: Publish
+        env:
+          # Leave the repository variable unset and the site is built without Microsoft Clarity.
+          CLARITY_PROJECT_ID: ${{ vars.CLARITY_PROJECT_ID }}
         run: dotnet publish Docs/BlazingStory.Docs.csproj -o public -p GHPages=true
 
       # Deploy the site

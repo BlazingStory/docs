@@ -24,6 +24,9 @@ public static class DocRoutes
     /// <summary>The page that lists every documentation version, including the ones the version selector leaves out.</summary>
     public const string VersionList = "versions";
 
+    /// <summary>The page that explains what data the site collects and lets the visitor change the choice about it.</summary>
+    public const string Privacy = "privacy";
+
     public static string Doc(string version, string defaultVersion, string slug)
         => version == defaultVersion ? slug : $"{version}/{slug}";
 
