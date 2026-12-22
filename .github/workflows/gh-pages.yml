@@ -1,16 +1,22 @@
 name: github pages
 
 on:
-  push:
+  # Deploy only after the tests of the same commit passed on main
+  workflow_run:
+    workflows: [test]
+    types: [completed]
     branches:
       - main
 
 jobs:
   deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     steps:
-      # Checkout the code
+      # Checkout the commit that the tests ran on, not the latest commit of main
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
 
       # Install .NET SDK
       - name: Setup .NET SDK
@@ -23,11 +29,6 @@ jobs:
       # Add GitHub Packages as a NuGet source
       - name: Add GitHub Packages source
         run: dotnet nuget add source "https://nuget.pkg.github.com/jsakamoto/index.json" --name "GitHubPackages" --username "jsakamoto" --password "${{ secrets.GITHUB_TOKEN }}" --store-password-in-clear-text
-
-      # Run tests before publishing, so that a failure stops the deployment
-      - name: Run tests
-        working-directory: Docs.Test
-        run: dotnet test --output detailed
 
       # Publish the site
       - name: Publish
