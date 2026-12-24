@@ -8,8 +8,17 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+  packages: read
+
+# Never cancel a deployment halfway; a newer run waits for it
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  build:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     steps:
@@ -37,10 +46,22 @@ jobs:
           CLARITY_PROJECT_ID: ${{ vars.CLARITY_PROJECT_ID }}
         run: dotnet publish Docs/BlazingStory.Docs.csproj -o public -p GHPages=true
 
-      # Deploy the site
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v4.1.0
+      # Hand the site over to the deploy job
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: public/wwwroot
-          force_orphan: true
+          path: public/wwwroot
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
